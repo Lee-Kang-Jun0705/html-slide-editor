@@ -53,7 +53,14 @@ jobs:
           }
           if (-not $ok) { throw 'editor did not start' }
           Write-Host "editor up after $i s"
-          Start-Sleep 8
+          $title = ''
+          foreach ($j in 1..60) {
+            $title = (Get-Process chrome -ErrorAction SilentlyContinue | Where-Object MainWindowTitle | Select-Object -First 1).MainWindowTitle
+            if ($title -match 'HTML') { break }
+            Start-Sleep 1
+          }
+          Write-Host "browser window title after $j s: $title"
+          Start-Sleep 3
           $br = Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '127\.0\.0\.1:48760' -and $_.Name -notmatch 'pwsh|powershell|cmd' }
           $br | Select-Object -First 3 Name | Format-Table | Out-String | Write-Host
           try {
@@ -61,17 +68,42 @@ jobs:
             $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
             $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
             [System.Drawing.Graphics]::FromImage($bmp).CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
-            $bmp.Save("$t\open-windows.png")
+            $bmp.Save("$env:RUNNER_TEMP\open-windows.png")
           } catch { Write-Host "screenshot failed: $_" }
           if (-not $br) { throw 'browser did not open' }
-      - name: 크롬이 없는 컴퓨터 흉내 (윈도우)
+      # 크롬이 없는 컴퓨터 흉내: 크롬을 끄고 「chrome」 이름 등록을 지운 뒤 다시 연다. 기본 브라우저로 넘어가야 한다
+      - name: 크롬이 없는 윈도우에서 기본 브라우저로 열리는지
         if: runner.os == 'Windows'
-        continue-on-error: true
-        timeout-minutes: 2
-        shell: cmd
+        timeout-minutes: 3
+        shell: pwsh
         run: |
-          start "" he-no-such-browser "http://127.0.0.1:48760/" 2>nul || echo FALLBACK
-          echo done
+          Get-Process chrome -ErrorAction SilentlyContinue | Stop-Process -Force
+          Start-Sleep 2
+          foreach ($k in 'HKCU:', 'HKLM:') {
+            $p = "$k\Software\Microsoft\Windows\CurrentVersion\App Paths\chrome.exe"
+            Remove-Item $p -Recurse -Force -ErrorAction SilentlyContinue
+            Write-Host "$p exists: $(Test-Path $p)"
+          }
+          $bat = (Get-ChildItem "$env:RUNNER_TEMP\he" -Recurse -Filter *.bat)[0]
+          Start-Process -FilePath $bat.FullName
+          $br = $null
+          foreach ($i in 1..40) {
+            $br = Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '127\.0\.0\.1:48760' -and $_.Name -notmatch 'pwsh|powershell|cmd' }
+            if ($br) { break }
+            Start-Sleep 1
+          }
+          Write-Host "browser process after $i s"
+          $br | Select-Object -First 3 Name | Format-Table | Out-String | Write-Host
+          Start-Sleep 15
+          Get-Process | Where-Object MainWindowTitle | Select-Object -First 8 Name, MainWindowTitle | Format-Table | Out-String | Write-Host
+          try {
+            Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+            $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+            $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+            [System.Drawing.Graphics]::FromImage($bmp).CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
+            $bmp.Save("$env:RUNNER_TEMP\open-windows-nochrome.png")
+          } catch { Write-Host "screenshot failed: $_" }
+          if (-not $br) { throw 'default browser did not open' }
       - name: ZIP 받아 풀고 실행 파일 열기 (맥)
         if: runner.os == 'macOS'
         run: |
@@ -91,10 +123,14 @@ jobs:
           done
           if [ "$ok" != 1 ]; then echo 'editor did not start'; cat "$dir/server.log" 2>/dev/null; screencapture -x "$RUNNER_TEMP/open-macos.png" || true; exit 1; fi
           echo "editor up after $i s"
-          sleep 8
+          # 처음 켜는 크롬은 맥이 검사하느라 늦게 뜬다. 여는 명령이 끝날 때까지 기다린다
+          for j in $(seq 1 120); do pgrep -f 'open -a Google Chrome' >/dev/null || break; sleep 1; done
+          echo "open command finished after $j s"
+          sleep 15
           screencapture -x "$RUNNER_TEMP/open-macos.png" || true
-          pgrep -lf 'Google Chrome|Safari' | cut -c1-80 | head -3
-          pgrep -f 'Google Chrome|Safari' >/dev/null || { echo 'browser did not open'; exit 1; }
+          perl -e 'alarm 15; exec @ARGV' osascript -e 'tell application "Google Chrome" to get title of active tab of front window' || true
+          pgrep -lf 'Google Chrome.app/Contents/MacOS/Google Chrome' | cut -c1-90 | head -2
+          pgrep -f 'Google Chrome.app/Contents/MacOS/Google Chrome' >/dev/null || { echo 'browser did not open'; exit 1; }
       - uses: actions/upload-artifact@v4
         if: always()
         with:
