@@ -1,0 +1,8 @@
+html,body{margin:0;height:100%;background:#111;overflow:hidden;font-family:'Pretendard','Apple SD Gothic Neo',sans-serif}
+#he-deck{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+.he-page{display:none;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.he-page.on{display:block}
+#he-bar{position:fixed;right:16px;bottom:14px;display:flex;gap:6px;align-items:center;background:rgba(0,0,0,.55);color:#fff;border-radius:8px;padding:4px 8px;font-size:14px;opacity:.25;transition:opacity .2s}
+#he-bar:hover{opacity:1}
+#he-bar button{background:none;border:0;color:#fff;font-size:20px;cursor:pointer;padding:2px 8px}
+@media print{html,body{background:#fff;overflow:visible;height:auto}#he-deck{position:static;display:block}#he-bar{display:none}.he-page{display:block!important;box-shadow:none;break-after:page;page-break-after:always}}

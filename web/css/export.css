@@ -1,0 +1,9 @@
+/* export 모듈 화면 꾸밈: 내보내기 완료·오류 창 */
+.ex-done{display:flex;flex-direction:column;gap:8px;min-width:420px;max-width:640px}
+.ex-name{font-size:15px;font-weight:700;word-break:break-all}
+.ex-path{font-size:12px;color:var(--ui-muted);word-break:break-all}
+.ex-link{display:inline-block;align-self:flex-start;margin-top:4px;padding:6px 14px;border-radius:6px;background:var(--ui-accent);color:#fff;text-decoration:none;font-weight:600}
+.ex-link:hover{filter:brightness(1.08)}
+.ex-warn-head{margin-top:8px;font-size:12px;font-weight:700;color:var(--ui-danger)}
+.ex-warns{margin:0;padding-left:18px;font-size:12px;line-height:1.55;color:var(--ui-text)}
+.ex-err{max-width:560px;line-height:1.6;white-space:pre-wrap;word-break:keep-all;color:var(--ui-danger)}

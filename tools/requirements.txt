@@ -1,0 +1,6 @@
+python-pptx>=1.0
+python-docx>=1.1
+lxml
+pillow
+# 선택: html 객체를 그림으로 만들 때 쓰는 PDF 비교용(측정 도구에서만 필요)
+pymupdf

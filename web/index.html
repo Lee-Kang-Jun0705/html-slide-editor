@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>HTML 편집기</title>
+<link rel="stylesheet" href="css/editor.css">
+<link rel="stylesheet" href="css/canvas.css">
+<link rel="stylesheet" href="css/panels.css">
+<link rel="stylesheet" href="css/media.css">
+<link rel="stylesheet" href="css/packs.css">
+<link rel="stylesheet" href="css/import.css">
+<link rel="stylesheet" href="css/export.css">
+</head>
+<body>
+<header id="top">
+  <div id="filebar">
+    <span class="logo">HTML 편집기</span>
+    <input id="doc-title" type="text" spellcheck="false" title="문서 이름(저장할 때 파일 이름)">
+    <button data-cmd="new" title="새 문서">새로</button>
+    <button data-cmd="open" title="저장한 문서 열기 (⌘O)">열기</button>
+    <button data-cmd="save" class="primary" title="저장: 연 파일에 덮어쓰기 (⌘S) · 새 판은 파일 탭 「새 판으로 저장」(⌘⇧S)">저장</button>
+    <button data-cmd="download" title="내 컴퓨터로 HTML 파일 내려받기">내려받기</button>
+    <span class="sep"></span>
+    <button data-cmd="undo" title="되돌리기 (⌘Z)">↶</button>
+    <button data-cmd="redo" title="다시 하기 (⇧⌘Z)">↷</button>
+    <span class="grow"></span>
+    <button data-cmd="present" class="primary" title="지금 장부터 발표 (F5)">▶ 발표</button>
+  </div>
+  <nav id="tabs"></nav>
+  <div id="ribbon"></div>
+</header>
+<main id="main">
+  <aside id="slides" aria-label="장 목록"></aside>
+  <section id="stage-wrap">
+    <div id="stage-pad"></div>
+    <div id="stage"></div>
+    <div id="overlay"></div>
+  </section>
+  <div id="memo-bar">
+    <div class="memo-head"><b>1번 장 고칠 점</b><button data-cmd="memo-mark" class="mk-add">＋ 빨간 표시</button><span class="muted">고칠 곳에 빨간 네모를 그리고 메모를 달아 저장하면 Claude 가 읽고 고칩니다. 발표 화면·내보내기에는 안 나옵니다.</span><span class="grow"></span><button data-cmd="memo-hide">표시 숨기기</button><button data-cmd="memo-next">다음 메모 장 ▸</button></div>
+    <div class="memo-marks"></div>
+    <textarea class="memo-all" rows="2" spellcheck="false" placeholder="장 전체에 대한 메모(자리 없이). 예: 이 장은 글이 너무 많다. 사례가 하나 더 있으면 좋겠다."></textarea>
+  </div>
+  <aside id="props" aria-label="속성"></aside>
+</main>
+<footer id="status">
+  <span id="st-slide"></span><span id="st-sel"></span><span id="st-msg"></span>
+  <span class="grow"></span>
+  <button data-cmd="zoom-out" title="축소">−</button><span id="zoom-label">100%</span><button data-cmd="zoom-in" title="확대">+</button><button data-cmd="zoom-fit" title="화면에 맞춤">맞춤</button>
+</footer>
+<div id="modal-root"></div>
+<div id="toast"></div>
+<script src="js/render.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

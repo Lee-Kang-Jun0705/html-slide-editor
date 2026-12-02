@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>만족도 조사 화면</title>
+<style>
+body{margin:0;font-family:"Pretendard",sans-serif;background:#10213f;color:#eef2fb}
+.wrap{width:1200px;margin:0 auto;padding:30px 40px}
+h1{font-size:40px;margin:0 0 4px}.sub{color:#9fb0d0;font-size:18px;margin:0 0 24px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.box{background:#1b3160;border-radius:14px;padding:22px}
+.big{font-size:64px;font-weight:800;color:#ffd166}
+button{font-size:18px;padding:8px 18px;border-radius:8px;border:0;background:#ffd166;color:#10213f;cursor:pointer}
+canvas{background:#0d1a33;border-radius:8px}
+ul{margin:8px 0 0;padding-left:22px;font-size:18px;line-height:1.6}
+.note{font-size:14px;color:#9fb0d0}
+</style></head>
+<body><div class="wrap">
+<h1>교육 만족도 조사</h1><p class="sub">2026년 하반기 · 응답 202명</p>
+<div class="grid">
+ <div class="box"><h2>만족한다고 답한 사람</h2><div class="big" id="pct">87%</div>
+   <button id="more">세부 보기</button><ul id="detail" hidden><li>매우 만족 41%</li><li>만족 46%</li><li>보통 9%</li></ul></div>
+ <div class="box"><h2>점수 나눔</h2><canvas id="cv" width="480" height="200"></canvas><p class="note">막대: 1점~5점 응답 수</p></div>
+ <div class="box"><h2>가장 좋았던 점</h2><ul><li>바로 써 보는 실습</li><li>업무에 맞춘 예시</li><li>짧고 쉬운 설명</li></ul></div>
+ <div class="box"><h2>추천 점수 계산</h2><p>점수를 움직여 보세요: <input type="range" id="r" min="0" max="10" value="8"> <b id="rv">8</b>점</p><p class="note">숫자는 시험용입니다.</p></div>
+</div></div>
+<script>
+const c=document.getElementById('cv').getContext('2d');[4,9,18,83,88].forEach((v,i)=>{c.fillStyle='#ffd166';c.fillRect(30+i*90,190-v*2,50,v*2);});
+document.getElementById('more').addEventListener('click',()=>{const d=document.getElementById('detail');d.hidden=!d.hidden;});
+document.getElementById('r').addEventListener('input',e=>{document.getElementById('rv').textContent=e.target.value;});
+</script></body></html>

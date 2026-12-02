@@ -1,0 +1,32 @@
+/* import 모듈 화면 꾸밈: 가져오기 창·결과 요약·HTML 묶음 칸 */
+#stage .he-html.im-live iframe{pointer-events:auto}
+#stage .he-html.im-live{outline:2px dashed var(--ui-accent);outline-offset:2px}
+#stage-wrap.im-over{outline:3px dashed var(--ui-accent);outline-offset:-6px}
+.im-hide{display:none}
+.modal.im-modal{width:min(640px,92vw)}
+.modal.im-wide{width:min(1000px,96vw)}
+.im-dlg{display:flex;flex-direction:column;gap:10px}
+.im-drop{border:2px dashed var(--ui-line);border-radius:8px;padding:14px;text-align:center;color:var(--ui-muted)}
+.im-drop.im-over{border-color:var(--ui-accent);background:var(--ui-accent-soft)}
+.im-drop p{margin:0 0 8px}
+.im-row{display:flex;gap:8px;justify-content:center}
+.im-pick{margin-top:8px;color:var(--ui-text);font-weight:600;word-break:break-all}
+.im-paste{width:100%;box-sizing:border-box;height:64px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;resize:vertical}
+.im-opts{display:flex;flex-direction:column;gap:6px}
+.im-opt{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px}
+.im-optl{min-width:150px;color:var(--ui-muted)}
+.im-warn{margin:0;color:var(--ui-danger)}
+.im-prog:empty{display:none}
+.im-bar{height:6px;background:var(--ui-bg);border-radius:3px;overflow:hidden}
+.im-bar i{display:block;height:100%;width:0;background:var(--ui-accent);transition:width .2s}
+.im-msg{margin:6px 0 0;color:var(--ui-muted)}
+.modal.im-busy .modal-foot button{opacity:.5;pointer-events:none}
+.im-sum{border-collapse:collapse;width:100%}
+.im-sum th,.im-sum td{border-bottom:1px solid var(--ui-line);padding:6px 8px;text-align:left;vertical-align:top}
+.im-sum th{width:120px;color:var(--ui-muted);font-weight:500}
+.im-tip{margin:8px 0 0;color:var(--ui-muted);font-size:12px}
+.im-info{margin:0 0 6px;color:var(--ui-muted);font-size:12px}
+.im-btns{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.im-btns button{white-space:normal}
+.im-code{width:100%;box-sizing:border-box;height:60vh;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;white-space:pre;overflow:auto}
+.im-edit{position:relative;overflow:hidden;margin:8px auto 0;border:1px solid var(--ui-line);background:#fff}

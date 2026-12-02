@@ -1,0 +1,55 @@
+/* panels 모듈 화면 꾸밈 */
+
+/* 글상자·도형 안 글 */
+.he-text { white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere; }
+.he-text ul, .he-text ol { margin: 0; padding-left: 1.4em; }
+.he-obj.pn-editing { outline: 2px dashed #2f6fed; outline-offset: 2px; }
+.he-obj.pn-editing .he-text { outline: none; caret-color: currentColor; }
+
+/* 홈 탭 띠 */
+.pn-font { width: 150px; height: 26px; }
+.pn-line { width: 64px; height: 26px; }
+.pn-sizebox { display: inline-flex; align-items: center; }
+.pn-size { width: 44px; height: 26px; text-align: center; }
+.pn-ico { min-width: 28px; font-size: 14px; line-height: 1; }
+.pn-b { font-weight: 800; }
+.pn-i { font-style: italic; font-family: Georgia, serif; }
+.pn-u { text-decoration: underline; }
+.pn-colbtn { position: relative; min-width: 30px; }
+.pn-glyph { font-weight: 700; font-size: 15px; }
+.pn-hl { background: #ffe66d; padding: 0 2px; border-radius: 2px; }
+.pn-bar { position: absolute; left: 6px; right: 6px; bottom: 3px; height: 3px; border-radius: 1px; background: #000; }
+.pn-barhl { background: #ffe66d; }
+[data-cmd][aria-pressed="true"] { background: rgba(47, 111, 237, .18); box-shadow: inset 0 0 0 1px rgba(47, 111, 237, .55); }
+
+/* 떠 있는 창(색 고르기·크기 목록) */
+.pn-pop { position: fixed; z-index: 70; min-width: 120px; padding: 10px; background: #fff; border: 1px solid #cfd4dc; border-radius: 8px; box-shadow: 0 8px 24px rgba(0, 0, 0, .18); font-size: 12px; color: #222; }
+.pn-colors { width: 212px; }
+.pn-sub { margin: 6px 0 4px; font-size: 11px; font-weight: 600; color: #667; }
+.pn-sub:first-child { margin-top: 0; }
+.pn-grid { display: flex; flex-wrap: wrap; gap: 5px; }
+.pn-sw { width: 22px; height: 22px; padding: 0; border: 1px solid rgba(0, 0, 0, .25); border-radius: 4px; cursor: pointer; }
+.pn-sw:hover, .pn-sw.on { outline: 2px solid #2f6fed; outline-offset: 1px; }
+.pn-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; padding-top: 8px; border-top: 1px solid #e6e8ec; }
+.pn-native { display: inline-flex; align-items: center; gap: 6px; }
+.pn-native input[type=color] { width: 36px; height: 24px; padding: 0; border: 1px solid #cfd4dc; background: none; cursor: pointer; }
+.pn-sizes { display: flex; flex-direction: column; max-height: 260px; overflow-y: auto; }
+.pn-sizes button { text-align: left; padding: 3px 14px; border: 0; background: none; cursor: pointer; }
+.pn-sizes button:hover { background: #eef3ff; }
+
+/* 오른쪽 속성 칸 */
+#props { overflow-y: auto; overflow-x: hidden; font-size: 12px; }
+#props .pn-title { margin: 0; padding: 10px 12px 6px; font-size: 13px; font-weight: 700; }
+#props .pn-sec { padding: 8px 12px 10px; border-top: 1px solid rgba(128, 128, 128, .22); }
+#props .pn-sec h4 { margin: 0 0 6px; font-size: 11px; font-weight: 600; opacity: .7; }
+#props .pn-hint { padding: 14px 12px; line-height: 1.6; }
+.pn-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 28px; }
+.pn-lab { flex: 0 0 auto; opacity: .8; white-space: nowrap; }
+.pn-grid2 { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; }
+.pn-num { width: 62px; height: 24px; text-align: right; }
+.pn-row .pn-font { width: 130px; }
+.pn-lock { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
+.pn-btns { display: flex; gap: 2px; flex-wrap: wrap; justify-content: flex-end; }
+.pn-colorbtn { display: inline-flex; align-items: center; gap: 6px; min-width: 112px; height: 24px; padding: 0 6px; cursor: pointer; }
+.pn-swatch { width: 14px; height: 14px; border: 1px solid rgba(0, 0, 0, .3); border-radius: 3px; flex: 0 0 auto; }
+.pn-swatch.none { background: linear-gradient(135deg, #fff 45%, #d33 46%, #d33 54%, #fff 55%); }

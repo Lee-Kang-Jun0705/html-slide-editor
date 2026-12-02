@@ -1,0 +1,17 @@
+body{margin:0;font-family:"Pretendard",sans-serif;color:#1d2433;background:#f6f7fb}
+header{background:#203a8f;color:#fff;padding:48px 80px}
+header h1{margin:0 0 8px;font-size:44px}
+header p{margin:0;font-size:20px;opacity:.85}
+main{padding:32px 80px}
+.cards{display:flex;gap:20px}
+.card{flex:1;background:#fff;border:1px solid #d9deea;border-radius:12px;padding:20px;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.card h3{margin:0 0 6px;color:#203a8f}
+.tabs button{padding:8px 16px;border:1px solid #203a8f;background:#fff;color:#203a8f;border-radius:6px;cursor:pointer}
+.tabs button.on{background:#203a8f;color:#fff}
+.pane{display:none;padding:16px;background:#fff;border-left:4px solid #e8743b;margin-top:10px}
+.pane.on{display:block}
+table{border-collapse:collapse;width:100%;background:#fff}
+td,th{border:1px solid #c9cfdc;padding:8px 10px}
+th{background:#eef1f8}
+section{margin-top:36px}
+.hero{background:url(img/band.png) center/cover;height:120px;border-radius:10px}

@@ -1,0 +1,1234 @@
+{
+ "families": [
+  {
+   "name": "Pretendard",
+   "license": "SIL Open Font License 1.1(OFL)",
+   "licenseFile": "pretendard/LICENSE.txt",
+   "korean": true,
+   "packs": 100,
+   "files": [
+    {
+     "weight": "45 920",
+     "style": "normal",
+     "file": "pretendard/PretendardVariable.woff2",
+     "bytes": 2057688
+    }
+   ],
+   "subset": "공식 배포 파일 그대로(줄이지 않음)",
+   "bytes": 2057688
+  },
+  {
+   "name": "Anton",
+   "license": "SIL Open Font License 1.1(OFL)",
+   "licenseFile": "anton/OFL.txt",
+   "korean": false,
+   "packs": 6,
+   "files": [
+    {
+     "weight": 400,
+     "style": "normal",
+     "file": "anton/Anton-Regular.ttf",
+     "bytes": 170812
+    }
+   ],
+   "subset": "공식 배포 파일 그대로(줄이지 않음)",
+   "bytes": 170812
+  },
+  {
+   "name": "Archivo",
+   "license": "SIL Open Font License 1.1(OFL)",
+   "licenseFile": "archivo/OFL.txt",
+   "korean": false,
+   "packs": 15,
+   "files": [
+    {
+     "weight": "100 900",
+     "style": "normal",
+     "file": "archivo/Archivo[wdth,wght].ttf",
+     "bytes": 658596
+    },
+    {
+     "weight": "100 900",
+     "style": "italic",
+     "file": "archivo/Archivo-Italic[wdth,wght].ttf",
+     "bytes": 741368
+    }
+   ],
+   "subset": "공식 배포 파일 그대로(줄이지 않음)",
+   "bytes": 1399964
+  },
+  {
+   "name": "Black Han Sans",
+   "license": "SIL Open Font License 1.1(OFL)",
+   "licenseFile": "blackhansans/OFL.txt",
+   "korean": true,
+   "packs": 1,
+   "files": [
+    {
+     "weight": 400,
+     "style": "normal",
+     "file": "blackhansans/BlackHanSans-Regular.ttf",
+     "bytes": 998424
+    }
+   ],
+   "subset": "공식 배포 파일 그대로(줄이지 않음)",
+   "bytes": 998424
+  },
+  {
+   "name": "Bodoni Moda",
+   "license": "SIL Open Font License 1.1(OFL)",
+   "licenseFile": "bodonimoda/OFL.txt",
+   "korean": false,
+   "packs": 3,
+   "files": [
+    {
+     "weight": "400 900",
+     "style": "normal",
+     "file": "bodonimoda/BodoniModa[opsz,wght].ttf",
+     "bytes": 162104
+    },
+    {
+     "weight": "400 900",
+     "style": "italic",
+     "file": "bodonimoda/BodoniModa-Italic[opsz,wght].ttf",
+     "bytes": 176300
+    }
+   ],
+   "subset": "공식 배포 파일 그대로(줄이지 않음)",
+   "bytes": 338404
+  },
+  {
+   "name": "Caveat",
+   "license": "SIL Open Font License 1.1(OFL)",
+   "licenseFile": "caveat/OFL.txt",
+   "korean": false,
+   "packs": 1,
+   "files": [
+    {
+     "weight": "400 700",
+     "style": "normal",
+     "file": "caveat/Caveat[wght].ttf",
+     "bytes": 403648
+    }
+   ],
+   "subset": "공식 배포 파일 그대로(줄이지 않음)",
+   "bytes": 403648
+  },
+  {
+   "name": "Cormorant Garamond",
+   "license": "SIL Open Font License 1.1(OFL)",
+   "licenseFile": "cormorantgaramond/OFL.txt",
+   "korean": false,
+   "packs": 3,
+   "files": [
+    {
+     "weight": "300 700",
+     "style": "normal",
+     "file": "cormorantgaramond/CormorantGaramond[wght].ttf",
+     "bytes": 1195560
+    },
+    {
+     "weight": "300 700",
+     "style": "italic",
+     "file": "cormorantgaramond/CormorantGaramond-Italic[wght].ttf",
+     "bytes": 715644
+    }
+   ],
+   "subset": "공식 배포 파일 그대로(줄이지 않음)",
+   "bytes": 1911204
+  },
+  {
+   "name": "Cormorant SC",
+   "license": "SIL Open Font License 1.1(OFL)",
+   "licenseFile": "cormorantsc/OFL.txt",
+   "korean": false,
+   "packs": 1,
+   "files": [
+    {
+     "weight": 300,
+     "style": "normal",
+     "file": "cormorantsc/CormorantSC-Light.ttf",
+     "bytes": 764892
+    },
+    {
+     "weight": 400,
+     "style": "normal",
+     "file": "cormorantsc/CormorantSC-Regular.ttf",
+     "bytes": 763624
+    },
+    {
+     "weight": 500,
+     "style": "normal",
+     "file": "cormorantsc/CormorantSC-Medium.ttf",
+     "bytes": 762320
+    },
+    {
+     "weight": 600,
+     "style": "normal",
+     "file": "cormorantsc/CormorantSC-SemiBold.ttf",
+     "bytes": 762872
+    },
+    {
+     "weight": 700,
+     "style": "normal",
+     "file": "cormorantsc/CormorantSC-Bold.ttf",
+     "bytes": 763124
+    }
+   ],
+   "subset": "공식 배포 파일 그대로(줄이지 않음)",
+   "bytes": 3816832
+  },
+  {
+   "name": "Cormorant",
+   "license": "SIL Open Font License 1.1(OFL)",
+   "licenseFile": "cormorant/OFL.txt",
+   "korean": false,
+   "packs": 1,
+   "files": [
+    {
+     "weight": "300 700",
+     "style": "normal",
+     "file": "cormorant/Cormorant[wght].ttf",
+     "bytes": 572892
+    },
+    {
+     "weight": "300 700",
+     "style": "italic",
+     "file": "cormorant/Cormorant-Italic[wght].ttf",
+     "bytes": 350096
+    }
+   ],
+   "subset": "공식 배포 파일 그대로(줄이지 않음)",
+   "bytes": 922988
+  },
+  {
+   "name": "EB Garamond",
+   "license": "SIL Open Font License 1.1(OFL)",
+   "licenseFile": "ebgaramond/OFL.txt",
+   "korean": false,
+   "packs": 2,
+   "files": [
+    {
+     "weight": "400 800",
+     "style": "normal",
+     "file": "ebgaramond/EBGaramond[wght].ttf",
+     "bytes": 851176
+    },
+    {
+     "weight": "400 800",
+     "style": "italic",
+     "file": "ebgaramond/EBGaramond-Italic[wght].ttf",
+     "bytes": 754468
+    }
+   ],
+   "subset": "공식 배포 파일 그대로(줄이지 않음)",
+   "bytes": 1605644
+  },
+  {
+   "name": "Fraunces",
+   "license": "SIL Open Font License 1.1(OFL)",
+   "licenseFile": "fraunces/OFL.txt",
+   "korean": false,
+   "packs": 5,
+   "files": [
+    {
+     "weight": "100 900",
+     "style": "normal",
+     "file": "fraunces/Fraunces[SOFT,WONK,opsz,wght].ttf",
+     "bytes": 360440
+    },
+    {
+     "weight": "100 900",
+     "style": "italic",
+     "file": "fraunces/Fraunces-Italic[SOFT,WONK,opsz,wght].ttf",
+     "bytes": 414904
+    }
+   ],
+   "subset": "공식 배포 파일 그대로(줄이지 않음)",
+   "bytes": 775344
+  },
+  {
+   "name": "Fredoka",
+   "license": "SIL Open Font License 1.1(OFL)",
+   "licenseFile": "fredoka/OFL.txt",
+   "korean": false,
+   "packs": 1,
+   "files": [
+    {
+     "weight": "300 700",
+     "style": "normal",
+     "file": "fredoka/Fredoka[wdth,wght].ttf",
+     "bytes": 159184
+    }
+   ],
+   "subset": "공식 배포 파일 그대로(줄이지 않음)",
+   "bytes": 159184
+  },
+  {
+   "name": "Geist Mono",
+   "license": "SIL Open Font License 1.1(OFL)",
+   "licenseFile": "geistmono/OFL.txt",
+   "korean": false,
+   "packs": 6,
+   "files": [
+    {
+     "weight": "100 900",
+     "style": "normal",
+     "file": "geistmono/GeistMono[wght].ttf",
+     "bytes": 171948
+    },
+    {
+     "weight": "100 900",
+     "style": "italic",
+     "file": "geistmono/GeistMono-Italic[wght].ttf",
+     "bytes": 182656
+    }
+   ],
+   "subset": "공식 배포 파일 그대로(줄이지 않음)",
+   "bytes": 354604
+  },
+  {
+   "name": "Geist",
+   "license": "SIL Open Font License 1.1(OFL)",
+   "licenseFile": "geist/OFL.txt",
+   "korean": false,
+   "packs": 2,
+   "files": [
+    {
+     "weight": "100 900",
+     "style": "normal",
+     "file": "geist/Geist[wght].ttf",
+     "bytes": 169056
+    },
+    {
+     "weight": "100 900",
+     "style": "italic",
+     "file": "geist/Geist-Italic[wght].ttf",
+     "bytes": 174584
+    }
+   ],
+   "subset": "공식 배포 파일 그대로(줄이지 않음)",
+   "bytes": 343640
+  },
+  {
+   "name": "Gowun Batang",
+   "license": "SIL Open Font License 1.1(OFL)",
+   "licenseFile": "gowunbatang/OFL.txt",
+   "korean": true,
+   "packs": 1,
+   "files": [
+    {
+     "weight": 400,
+     "style": "normal",
+     "file": "gowunbatang/GowunBatang-Regular.ttf",
+     "bytes": 8433296
+    },
+    {
+     "weight": 700,
+     "style": "normal",
+     "file": "gowunbatang/GowunBatang-Bold.ttf",
+     "bytes": 8178712
+    }
+   ],
+   "subset": "공식 배포 파일 그대로(줄이지 않음)",
+   "bytes": 16612008
+  },
+  {
+   "name": "Hanken Grotesk",
+   "license": "SIL Open Font License 1.1(OFL)",
+   "licenseFile": "hankengrotesk/OFL.txt",
+   "korean": false,
+   "packs": 1,
+   "files": [
+    {
+     "weight": "100 900",
+     "style": "normal",
+     "file": "hankengrotesk/HankenGrotesk[wght].ttf",
+     "bytes": 132892
+    },
+    {
+     "weight": "100 900",
+     "style": "italic",
+     "file": "hankengrotesk/HankenGrotesk-Italic[wght].ttf",
+     "bytes": 139388
+    }
+   ],
+   "subset": "공식 배포 파일 그대로(줄이지 않음)",
+   "bytes": 272280
+  },
+  {
+   "name": "IBM Plex Mono",
+   "license": "SIL Open Font License 1.1(OFL)",
+   "licenseFile": "ibmplexmono/OFL.txt",
+   "korean": false,
+   "packs": 18,
+   "files": [
+    {
+     "weight": 100,
+     "style": "normal",
+     "file": "ibmplexmono/IBMPlexMono-Thin.ttf",
+     "bytes": 137900
+    },
+    {
+     "weight": 100,
+     "style": "italic",
+     "file": "ibmplexmono/IBMPlexMono-ThinItalic.ttf",
+     "bytes": 146100
+    },
+    {
+     "weight": 200,
+     "style": "normal",
+     "file": "ibmplexmono/IBMPlexMono-ExtraLight.ttf",
+     "bytes": 135980
+    },
+    {
+     "weight": 200,
+     "style": "italic",
+     "file": "ibmplexmono/IBMPlexMono-ExtraLightItalic.ttf",
+     "bytes": 144672
+    },
+    {
+     "weight": 300,
+     "style": "normal",
+     "file": "ibmplexmono/IBMPlexMono-Light.ttf",
+     "bytes": 135216
+    },
+    {
+     "weight": 300,
+     "style": "italic",
+     "file": "ibmplexmono/IBMPlexMono-LightItalic.ttf",
+     "bytes": 143432
+    },
+    {
+     "weight": 400,
+     "style": "normal",
+     "file": "ibmplexmono/IBMPlexMono-Regular.ttf",
+     "bytes": 135580
+    },
+    {
+     "weight": 400,
+     "style": "italic",
+     "file": "ibmplexmono/IBMPlexMono-Italic.ttf",
+     "bytes": 143920
+    },
+    {
+     "weight": 500,
+     "style": "normal",
+     "file": "ibmplexmono/IBMPlexMono-Medium.ttf",
+     "bytes": 136704
+    },
+    {
+     "weight": 500,
+     "style": "italic",
+     "file": "ibmplexmono/IBMPlexMono-MediumItalic.ttf",
+     "bytes": 144004
+    },
+    {
+     "weight": 600,
+     "style": "normal",
+     "file": "ibmplexmono/IBMPlexMono-SemiBold.ttf",
+     "bytes": 140216
+    },
+    {
+     "weight": 600,
+     "style": "italic",
+     "file": "ibmplexmono/IBMPlexMono-SemiBoldItalic.ttf",
+     "bytes": 147368
+    },
+    {
+     "weight": 700,
+     "style": "normal",
+     "file": "ibmplexmono/IBMPlexMono-Bold.ttf",
+     "bytes": 137784
+    },
+    {
+     "weight": 700,
+     "style": "italic",
+     "file": "ibmplexmono/IBMPlexMono-BoldItalic.ttf",
+     "bytes": 144512
+    }
+   ],
+   "subset": "공식 배포 파일 그대로(줄이지 않음)",
+   "bytes": 1973388
+  },
+  {
+   "name": "IBM Plex Sans KR",
+   "license": "SIL Open Font License 1.1(OFL)",
+   "licenseFile": "ibmplexsanskr/OFL.txt",
+   "korean": true,
+   "packs": 2,
+   "files": [
+    {
+     "weight": 100,
+     "style": "normal",
+     "file": "ibmplexsanskr/IBMPlexSansKR-Thin.ttf",
+     "bytes": 2519952
+    },
+    {
+     "weight": 200,
+     "style": "normal",
+     "file": "ibmplexsanskr/IBMPlexSansKR-ExtraLight.ttf",
+     "bytes": 2860324
+    },
+    {
+     "weight": 300,
+     "style": "normal",
+     "file": "ibmplexsanskr/IBMPlexSansKR-Light.ttf",
+     "bytes": 2803868
+    },
+    {
+     "weight": 400,
+     "style": "normal",
+     "file": "ibmplexsanskr/IBMPlexSansKR-Regular.ttf",
+     "bytes": 2797100
+    },
+    {
+     "weight": 500,
+     "style": "normal",
+     "file": "ibmplexsanskr/IBMPlexSansKR-Medium.ttf",
+     "bytes": 2866736
+    },
+    {
+     "weight": 600,
+     "style": "normal",
+     "file": "ibmplexsanskr/IBMPlexSansKR-SemiBold.ttf",
+     "bytes": 2854744
+    },
+    {
+     "weight": 700,
+     "style": "normal",
+     "file": "ibmplexsanskr/IBMPlexSansKR-Bold.ttf",
+     "bytes": 2875584
+    }
+   ],
+   "subset": "공식 배포 파일 그대로(줄이지 않음)",
+   "bytes": 19578308
+  },
+  {
+   "name": "IBM Plex Sans",
+   "license": "SIL Open Font License 1.1(OFL)",
+   "licenseFile": "ibmplexsans/OFL.txt",
+   "korean": false,
+   "packs": 1,
+   "files": [
+    {
+     "weight": "100 700",
+     "style": "normal",
+     "file": "ibmplexsans/IBMPlexSans[wdth,wght].ttf",
+     "bytes": 537244
+    },
+    {
+     "weight": "100 700",
+     "style": "italic",
+     "file": "ibmplexsans/IBMPlexSans-Italic[wdth,wght].ttf",
+     "bytes": 599624
+    }
+   ],
+   "subset": "공식 배포 파일 그대로(줄이지 않음)",
+   "bytes": 1136868
+  },
+  {
+   "name": "Inter Tight",
+   "license": "SIL Open Font License 1.1(OFL)",
+   "licenseFile": "intertight/OFL.txt",
+   "korean": false,
+   "packs": 5,
+   "files": [
+    {
+     "weight": "100 900",
+     "style": "normal",
+     "file": "intertight/InterTight[wght].ttf",
+     "bytes": 581588
+    },
+    {
+     "weight": "100 900",
+     "style": "italic",
+     "file": "intertight/InterTight-Italic[wght].ttf",
+     "bytes": 593844
+    }
+   ],
+   "subset": "공식 배포 파일 그대로(줄이지 않음)",
+   "bytes": 1175432
+  },
+  {
+   "name": "Inter",
+   "license": "SIL Open Font License 1.1(OFL)",
+   "licenseFile": "inter/OFL.txt",
+   "korean": false,
+   "packs": 17,
+   "files": [
+    {
+     "weight": "100 900",
+     "style": "normal",
+     "file": "inter/Inter[opsz,wght].ttf",
+     "bytes": 876576
+    },
+    {
+     "weight": "100 900",
+     "style": "italic",
+     "file": "inter/Inter-Italic[opsz,wght].ttf",
+     "bytes": 906596
+    }
+   ],
+   "subset": "공식 배포 파일 그대로(줄이지 않음)",
+   "bytes": 1783172
+  },
+  {
+   "name": "JetBrains Mono",
+   "license": "SIL Open Font License 1.1(OFL)",
+   "licenseFile": "jetbrainsmono/OFL.txt",
+   "korean": false,
+   "packs": 3,
+   "files": [
+    {
+     "weight": "100 800",
+     "style": "normal",
+     "file": "jetbrainsmono/JetBrainsMono[wght].ttf",
+     "bytes": 187208
+    },
+    {
+     "weight": "100 800",
+     "style": "italic",
+     "file": "jetbrainsmono/JetBrainsMono-Italic[wght].ttf",
+     "bytes": 191556
+    }
+   ],
+   "subset": "공식 배포 파일 그대로(줄이지 않음)",
+   "bytes": 378764
+  },
+  {
+   "name": "Jua",
+   "license": "SIL Open Font License 1.1(OFL)",
+   "licenseFile": "jua/OFL.txt",
+   "korean": true,
+   "packs": 1,
+   "files": [
+    {
+     "weight": 400,
+     "style": "normal",
+     "file": "jua/Jua-Regular.ttf",
+     "bytes": 2119352
+    }
+   ],
+   "subset": "공식 배포 파일 그대로(줄이지 않음)",
+   "bytes": 2119352
+  },
+  {
+   "name": "Manrope",
+   "license": "SIL Open Font License 1.1(OFL)",
+   "licenseFile": "manrope/OFL.txt",
+   "korean": false,
+   "packs": 1,
+   "files": [
+    {
+     "weight": "200 800",
+     "style": "normal",
+     "file": "manrope/Manrope[wght].ttf",
+     "bytes": 164700
+    }
+   ],
+   "subset": "공식 배포 파일 그대로(줄이지 않음)",
+   "bytes": 164700
+  },
+  {
+   "name": "Montserrat",
+   "license": "SIL Open Font License 1.1(OFL)",
+   "licenseFile": "montserrat/OFL.txt",
+   "korean": false,
+   "packs": 1,
+   "files": [
+    {
+     "weight": "100 900",
+     "style": "normal",
+     "file": "montserrat/Montserrat[wght].ttf",
+     "bytes": 744936
+    },
+    {
+     "weight": "100 900",
+     "style": "italic",
+     "file": "montserrat/Montserrat-Italic[wght].ttf",
+     "bytes": 762376
+    }
+   ],
+   "subset": "공식 배포 파일 그대로(줄이지 않음)",
+   "bytes": 1507312
+  },
+  {
+   "name": "Mulish",
+   "license": "SIL Open Font License 1.1(OFL)",
+   "licenseFile": "mulish/OFL.txt",
+   "korean": false,
+   "packs": 1,
+   "files": [
+    {
+     "weight": "200 1000",
+     "style": "normal",
+     "file": "mulish/Mulish[wght].ttf",
+     "bytes": 211988
+    },
+    {
+     "weight": "200 1000",
+     "style": "italic",
+     "file": "mulish/Mulish-Italic[wght].ttf",
+     "bytes": 219548
+    }
+   ],
+   "subset": "공식 배포 파일 그대로(줄이지 않음)",
+   "bytes": 431536
+  },
+  {
+   "name": "Nanum Gothic Coding",
+   "license": "SIL Open Font License 1.1(OFL)",
+   "licenseFile": "nanumgothiccoding/OFL.txt",
+   "korean": true,
+   "packs": 1,
+   "files": [
+    {
+     "weight": 400,
+     "style": "normal",
+     "file": "nanumgothiccoding/NanumGothicCoding-Regular.ttf",
+     "bytes": 2315924
+    },
+    {
+     "weight": 700,
+     "style": "normal",
+     "file": "nanumgothiccoding/NanumGothicCoding-Bold.ttf",
+     "bytes": 2246240
+    }
+   ],
+   "subset": "공식 배포 파일 그대로(줄이지 않음)",
+   "bytes": 4562164
+  },
+  {
+   "name": "Newsreader",
+   "license": "SIL Open Font License 1.1(OFL)",
+   "licenseFile": "newsreader/OFL.txt",
+   "korean": false,
+   "packs": 1,
+   "files": [
+    {
+     "weight": "200 800",
+     "style": "normal",
+     "file": "newsreader/Newsreader[opsz,wght].ttf",
+     "bytes": 451664
+    },
+    {
+     "weight": "200 800",
+     "style": "italic",
+     "file": "newsreader/Newsreader-Italic[opsz,wght].ttf",
+     "bytes": 495684
+    }
+   ],
+   "subset": "공식 배포 파일 그대로(줄이지 않음)",
+   "bytes": 947348
+  },
+  {
+   "name": "Noto Serif KR",
+   "license": "SIL Open Font License 1.1(OFL)",
+   "licenseFile": "notoserifkr/OFL.txt",
+   "korean": true,
+   "packs": 22,
+   "files": [
+    {
+     "weight": "200 900",
+     "style": "normal",
+     "file": "notoserifkr/NotoSerifKR[wght].ttf",
+     "bytes": 23795420
+    }
+   ],
+   "subset": "공식 배포 파일 그대로(줄이지 않음)",
+   "bytes": 23795420
+  },
+  {
+   "name": "Nunito Sans",
+   "license": "SIL Open Font License 1.1(OFL)",
+   "licenseFile": "nunitosans/OFL.txt",
+   "korean": false,
+   "packs": 1,
+   "files": [
+    {
+     "weight": "200 1000",
+     "style": "normal",
+     "file": "nunitosans/NunitoSans[YTLC,opsz,wdth,wght].ttf",
+     "bytes": 571240
+    },
+    {
+     "weight": "200 1000",
+     "style": "italic",
+     "file": "nunitosans/NunitoSans-Italic[YTLC,opsz,wdth,wght].ttf",
+     "bytes": 558412
+    }
+   ],
+   "subset": "공식 배포 파일 그대로(줄이지 않음)",
+   "bytes": 1129652
+  },
+  {
+   "name": "Nunito",
+   "license": "SIL Open Font License 1.1(OFL)",
+   "licenseFile": "nunito/OFL.txt",
+   "korean": false,
+   "packs": 2,
+   "files": [
+    {
+     "weight": "200 1000",
+     "style": "normal",
+     "file": "nunito/Nunito[wght].ttf",
+     "bytes": 276932
+    },
+    {
+     "weight": "200 1000",
+     "style": "italic",
+     "file": "nunito/Nunito-Italic[wght].ttf",
+     "bytes": 281832
+    }
+   ],
+   "subset": "공식 배포 파일 그대로(줄이지 않음)",
+   "bytes": 558764
+  },
+  {
+   "name": "Playfair Display",
+   "license": "SIL Open Font License 1.1(OFL)",
+   "licenseFile": "playfairdisplay/OFL.txt",
+   "korean": false,
+   "packs": 5,
+   "files": [
+    {
+     "weight": "400 900",
+     "style": "normal",
+     "file": "playfairdisplay/PlayfairDisplay[wght].ttf",
+     "bytes": 300724
+    },
+    {
+     "weight": "400 900",
+     "style": "italic",
+     "file": "playfairdisplay/PlayfairDisplay-Italic[wght].ttf",
+     "bytes": 278688
+    }
+   ],
+   "subset": "공식 배포 파일 그대로(줄이지 않음)",
+   "bytes": 579412
+  },
+  {
+   "name": "Plus Jakarta Sans",
+   "license": "SIL Open Font License 1.1(OFL)",
+   "licenseFile": "plusjakartasans/OFL.txt",
+   "korean": false,
+   "packs": 2,
+   "files": [
+    {
+     "weight": "200 800",
+     "style": "normal",
+     "file": "plusjakartasans/PlusJakartaSans[wght].ttf",
+     "bytes": 176288
+    },
+    {
+     "weight": "200 800",
+     "style": "italic",
+     "file": "plusjakartasans/PlusJakartaSans-Italic[wght].ttf",
+     "bytes": 183188
+    }
+   ],
+   "subset": "공식 배포 파일 그대로(줄이지 않음)",
+   "bytes": 359476
+  },
+  {
+   "name": "Poppins",
+   "license": "SIL Open Font License 1.1(OFL)",
+   "licenseFile": "poppins/OFL.txt",
+   "korean": false,
+   "packs": 4,
+   "files": [
+    {
+     "weight": 100,
+     "style": "normal",
+     "file": "poppins/Poppins-Thin.ttf",
+     "bytes": 163672
+    },
+    {
+     "weight": 100,
+     "style": "italic",
+     "file": "poppins/Poppins-ThinItalic.ttf",
+     "bytes": 189552
+    },
+    {
+     "weight": 200,
+     "style": "normal",
+     "file": "poppins/Poppins-ExtraLight.ttf",
+     "bytes": 163568
+    },
+    {
+     "weight": 200,
+     "style": "italic",
+     "file": "poppins/Poppins-ExtraLightItalic.ttf",
+     "bytes": 188748
+    },
+    {
+     "weight": 300,
+     "style": "normal",
+     "file": "poppins/Poppins-Light.ttf",
+     "bytes": 161936
+    },
+    {
+     "weight": 300,
+     "style": "italic",
+     "file": "poppins/Poppins-LightItalic.ttf",
+     "bytes": 186976
+    },
+    {
+     "weight": 400,
+     "style": "normal",
+     "file": "poppins/Poppins-Regular.ttf",
+     "bytes": 160316
+    },
+    {
+     "weight": 400,
+     "style": "italic",
+     "file": "poppins/Poppins-Italic.ttf",
+     "bytes": 184544
+    },
+    {
+     "weight": 500,
+     "style": "normal",
+     "file": "poppins/Poppins-Medium.ttf",
+     "bytes": 158576
+    },
+    {
+     "weight": 500,
+     "style": "italic",
+     "file": "poppins/Poppins-MediumItalic.ttf",
+     "bytes": 183012
+    },
+    {
+     "weight": 600,
+     "style": "normal",
+     "file": "poppins/Poppins-SemiBold.ttf",
+     "bytes": 157312
+    },
+    {
+     "weight": 600,
+     "style": "italic",
+     "file": "poppins/Poppins-SemiBoldItalic.ttf",
+     "bytes": 181108
+    },
+    {
+     "weight": 700,
+     "style": "normal",
+     "file": "poppins/Poppins-Bold.ttf",
+     "bytes": 155996
+    },
+    {
+     "weight": 700,
+     "style": "italic",
+     "file": "poppins/Poppins-BoldItalic.ttf",
+     "bytes": 179108
+    },
+    {
+     "weight": 800,
+     "style": "normal",
+     "file": "poppins/Poppins-ExtraBold.ttf",
+     "bytes": 154836
+    },
+    {
+     "weight": 800,
+     "style": "italic",
+     "file": "poppins/Poppins-ExtraBoldItalic.ttf",
+     "bytes": 176468
+    },
+    {
+     "weight": 900,
+     "style": "normal",
+     "file": "poppins/Poppins-Black.ttf",
+     "bytes": 153440
+    },
+    {
+     "weight": 900,
+     "style": "italic",
+     "file": "poppins/Poppins-BlackItalic.ttf",
+     "bytes": 174116
+    }
+   ],
+   "subset": "공식 배포 파일 그대로(줄이지 않음)",
+   "bytes": 3073284
+  },
+  {
+   "name": "Quicksand",
+   "license": "SIL Open Font License 1.1(OFL)",
+   "licenseFile": "quicksand/OFL.txt",
+   "korean": false,
+   "packs": 1,
+   "files": [
+    {
+     "weight": "300 700",
+     "style": "normal",
+     "file": "quicksand/Quicksand[wght].ttf",
+     "bytes": 124824
+    }
+   ],
+   "subset": "공식 배포 파일 그대로(줄이지 않음)",
+   "bytes": 124824
+  },
+  {
+   "name": "Source Serif 4",
+   "license": "SIL Open Font License 1.1(OFL)",
+   "licenseFile": "sourceserif4/OFL.txt",
+   "korean": false,
+   "packs": 8,
+   "files": [
+    {
+     "weight": "200 900",
+     "style": "normal",
+     "file": "sourceserif4/SourceSerif4[opsz,wght].ttf",
+     "bytes": 1209508
+    },
+    {
+     "weight": "200 900",
+     "style": "italic",
+     "file": "sourceserif4/SourceSerif4-Italic[opsz,wght].ttf",
+     "bytes": 855432
+    }
+   ],
+   "subset": "공식 배포 파일 그대로(줄이지 않음)",
+   "bytes": 2064940
+  },
+  {
+   "name": "Space Grotesk",
+   "license": "SIL Open Font License 1.1(OFL)",
+   "licenseFile": "spacegrotesk/OFL.txt",
+   "korean": false,
+   "packs": 2,
+   "files": [
+    {
+     "weight": "300 700",
+     "style": "normal",
+     "file": "spacegrotesk/SpaceGrotesk[wght].ttf",
+     "bytes": 136676
+    }
+   ],
+   "subset": "공식 배포 파일 그대로(줄이지 않음)",
+   "bytes": 136676
+  },
+  {
+   "name": "Space Mono",
+   "license": "SIL Open Font License 1.1(OFL)",
+   "licenseFile": "spacemono/OFL.txt",
+   "korean": false,
+   "packs": 1,
+   "files": [
+    {
+     "weight": 400,
+     "style": "normal",
+     "file": "spacemono/SpaceMono-Regular.ttf",
+     "bytes": 99356
+    },
+    {
+     "weight": 400,
+     "style": "italic",
+     "file": "spacemono/SpaceMono-Italic.ttf",
+     "bytes": 121396
+    },
+    {
+     "weight": 700,
+     "style": "normal",
+     "file": "spacemono/SpaceMono-Bold.ttf",
+     "bytes": 98232
+    },
+    {
+     "weight": 700,
+     "style": "italic",
+     "file": "spacemono/SpaceMono-BoldItalic.ttf",
+     "bytes": 111904
+    }
+   ],
+   "subset": "공식 배포 파일 그대로(줄이지 않음)",
+   "bytes": 430888
+  },
+  {
+   "name": "Spectral",
+   "license": "SIL Open Font License 1.1(OFL)",
+   "licenseFile": "spectral/OFL.txt",
+   "korean": false,
+   "packs": 4,
+   "files": [
+    {
+     "weight": 200,
+     "style": "normal",
+     "file": "spectral/Spectral-ExtraLight.ttf",
+     "bytes": 244808
+    },
+    {
+     "weight": 200,
+     "style": "italic",
+     "file": "spectral/Spectral-ExtraLightItalic.ttf",
+     "bytes": 267536
+    },
+    {
+     "weight": 300,
+     "style": "normal",
+     "file": "spectral/Spectral-Light.ttf",
+     "bytes": 269312
+    },
+    {
+     "weight": 300,
+     "style": "italic",
+     "file": "spectral/Spectral-LightItalic.ttf",
+     "bytes": 282836
+    },
+    {
+     "weight": 400,
+     "style": "normal",
+     "file": "spectral/Spectral-Regular.ttf",
+     "bytes": 261088
+    },
+    {
+     "weight": 400,
+     "style": "italic",
+     "file": "spectral/Spectral-Italic.ttf",
+     "bytes": 270468
+    },
+    {
+     "weight": 500,
+     "style": "normal",
+     "file": "spectral/Spectral-Medium.ttf",
+     "bytes": 272920
+    },
+    {
+     "weight": 500,
+     "style": "italic",
+     "file": "spectral/Spectral-MediumItalic.ttf",
+     "bytes": 284312
+    },
+    {
+     "weight": 600,
+     "style": "normal",
+     "file": "spectral/Spectral-SemiBold.ttf",
+     "bytes": 273068
+    },
+    {
+     "weight": 600,
+     "style": "italic",
+     "file": "spectral/Spectral-SemiBoldItalic.ttf",
+     "bytes": 284032
+    },
+    {
+     "weight": 700,
+     "style": "normal",
+     "file": "spectral/Spectral-Bold.ttf",
+     "bytes": 273220
+    },
+    {
+     "weight": 700,
+     "style": "italic",
+     "file": "spectral/Spectral-BoldItalic.ttf",
+     "bytes": 284356
+    },
+    {
+     "weight": 800,
+     "style": "normal",
+     "file": "spectral/Spectral-ExtraBold.ttf",
+     "bytes": 260528
+    },
+    {
+     "weight": 800,
+     "style": "italic",
+     "file": "spectral/Spectral-ExtraBoldItalic.ttf",
+     "bytes": 273528
+    }
+   ],
+   "subset": "공식 배포 파일 그대로(줄이지 않음)",
+   "bytes": 3802012
+  },
+  {
+   "name": "Syne",
+   "license": "SIL Open Font License 1.1(OFL)",
+   "licenseFile": "syne/OFL.txt",
+   "korean": false,
+   "packs": 1,
+   "files": [
+    {
+     "weight": "400 800",
+     "style": "normal",
+     "file": "syne/Syne[wght].ttf",
+     "bytes": 146980
+    }
+   ],
+   "subset": "공식 배포 파일 그대로(줄이지 않음)",
+   "bytes": 146980
+  },
+  {
+   "name": "Work Sans",
+   "license": "SIL Open Font License 1.1(OFL)",
+   "licenseFile": "worksans/OFL.txt",
+   "korean": false,
+   "packs": 1,
+   "files": [
+    {
+     "weight": "100 900",
+     "style": "normal",
+     "file": "worksans/WorkSans[wght].ttf",
+     "bytes": 361072
+    },
+    {
+     "weight": "100 900",
+     "style": "italic",
+     "file": "worksans/WorkSans-Italic[wght].ttf",
+     "bytes": 336756
+    }
+   ],
+   "subset": "공식 배포 파일 그대로(줄이지 않음)",
+   "bytes": 697828
+  }
+ ],
+ "notCopied": [
+  {
+   "name": "Nanum Pen Script",
+   "reason": "이 컴퓨터에 글꼴 파일이 없음(확보 못 함)",
+   "packs": 4
+  },
+  {
+   "name": "Nanum Myeongjo",
+   "reason": "이 컴퓨터에 글꼴 파일이 없음",
+   "packs": 1
+  },
+  {
+   "name": "Noto Sans KR",
+   "reason": "이 컴퓨터에 글꼴 파일이 없음(Pretendard 로 대신 보임)",
+   "packs": 2
+  },
+  {
+   "name": "PT Serif",
+   "reason": "이 컴퓨터에 글꼴 파일이 없음",
+   "packs": 1
+  },
+  {
+   "name": "Roboto Flex",
+   "reason": "이 컴퓨터에 글꼴 파일이 없음(Pretendard 로 대신 보임)",
+   "packs": 1
+  },
+  {
+   "name": "Clash Display",
+   "reason": "이 컴퓨터에 파일이 없고 Fontshare 라이선스라 재배포 여부 불명",
+   "packs": 2
+  },
+  {
+   "name": "Georgia",
+   "reason": "시스템 글꼴(상용)이라 복사하지 않음",
+   "packs": 12
+  },
+  {
+   "name": "Arial / Arial Black",
+   "reason": "시스템 글꼴(상용)이라 복사하지 않음",
+   "packs": 10
+  },
+  {
+   "name": "Helvetica Neue / SF Pro / Futura",
+   "reason": "상용 글꼴이라 복사하지 않음",
+   "packs": 8
+  },
+  {
+   "name": "Impact",
+   "reason": "시스템 글꼴(상용)이라 복사하지 않음",
+   "packs": 2
+  }
+ ],
+ "totalBytes": 104801168
+}

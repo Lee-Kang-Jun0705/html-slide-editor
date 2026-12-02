@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>우리 연구소 소개</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><h1>우리 연구소 소개</h1><p>데이터로 지역 문제를 푸는 작은 연구소입니다</p></header>
+<main>
+<div class="cards">
+ <div class="card"><h3>조사</h3><p>현장 설문과 공공 데이터를 함께 봅니다.</p></div>
+ <div class="card"><h3>분석</h3><p>숫자 뒤의 사람 이야기를 찾습니다.</p></div>
+ <div class="card"><h3>보고</h3><p>읽기 쉬운 보고서로 정리합니다.</p></div>
+</div>
+<section><h2>하는 일 고르기</h2>
+<div class="tabs"><button class="on" data-t="a">교육</button> <button data-t="b">자문</button> <button data-t="c">공동 연구</button></div>
+<div class="pane on" id="a">공무원·연구원 대상 데이터 활용 교육을 엽니다.</div>
+<div class="pane" id="b">정책 설계 단계에서 자료 해석을 돕습니다.</div>
+<div class="pane" id="c">대학·기관과 함께 장기 과제를 수행합니다.</div>
+</section>
+<section><h2>올해 일정</h2>
+<table><tr><th>달</th><th>일</th><th>대상</th></tr>
+<tr><td>3월</td><td>기초 교육</td><td rowspan="2">신규 직원</td></tr>
+<tr><td>5월</td><td>심화 교육</td></tr>
+<tr><td>9월</td><td colspan="2">성과 발표회</td></tr></table></section>
+<section><h2>현장 사진</h2><div class="hero"></div><p><img src="img/photo.png" width="240" height="160" alt="현장"> 설명: 시험용 그림입니다.</p></section>
+<section><h2>자주 묻는 질문</h2>
+<details><summary>교육비가 있나요?</summary><p>공공기관은 무료입니다.</p></details>
+<details><summary>온라인도 되나요?</summary><p>네, 화상으로도 진행합니다.</p></details></section>
+<section><h2>문의</h2><p>아래 칸에 이름을 적고 보내기를 누르세요.</p>
+<form><input name="n" placeholder="이름"> <button type="submit">보내기</button></form><p id="sent"></p></section>
+<p style="height:200px">끝.</p>
+</main>
+<script>
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.t));
+}));
+document.querySelector('form').addEventListener('submit',e=>{e.preventDefault();document.getElementById('sent').textContent='보냈습니다: '+e.target.n.value;});
+</script>
+</body></html>
