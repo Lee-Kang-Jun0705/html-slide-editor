@@ -9,7 +9,7 @@ fs.mkdirSync('test/out/packs', { recursive: true });
 // ---- 1. packs.json 전수 검사(파이썬으로 다시 계산) ----
 const PY = `
 import json,sys,os
-d=json.load(open('web/data/packs.json'))
+d=json.load(open('web/data/packs.json',encoding='utf-8'))
 def lum(h):
     h=h.lstrip('#'); c=[int(h[i:i+2],16)/255 for i in (0,2,4)]
     c=[x/12.92 if x<=0.03928 else ((x+0.055)/1.055)**2.4 for x in c]

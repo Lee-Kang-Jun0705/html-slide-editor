@@ -140,7 +140,7 @@ await page.keyboard.press('PageDown'); await wait(60);
 ok('PageDown 다음 장', await cur() === 1);
 await page.keyboard.press('PageDown'); await page.keyboard.press('PageUp'); await wait(60);
 ok('PageUp 앞 장', await cur() === 1);
-await page.keyboard.press('Meta+Enter'); await wait(100);
+await page.keyboard.press((process.platform === 'darwin' ? 'Meta' : 'Control') + '+Enter'); await wait(100);
 ok('⌘Enter 새 장', await count() === 5 && await cur() === 2);
 // 글 고치는 중에는 PageDown 이 장을 넘기지 않는다
 await page.evaluate(() => { HE.store.setCur(0); });

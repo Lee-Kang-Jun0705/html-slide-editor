@@ -141,7 +141,7 @@ def record(before: Path, after: Path, from_name: str, note: str) -> None:
         f"> `{STYLE}` 에 규칙으로 옮긴 뒤 「정리: 함 (날짜, 옮긴 규칙)」으로 바꿉니다. ⏎ 는 줄바꿈입니다.\n")
     when = datetime.now().astimezone().strftime("%Y-%m-%d %H:%M")
     entry = [f"\n## {when} · {from_name or before.name} → {after.name}" + (f" ({note})" if note else ""), TODO, ""] + ch
-    with p.open("a", encoding="utf-8") as f:
+    with p.open("a", encoding="utf-8", newline="\n") as f:
         f.write(head + "\n".join(entry) + "\n")
     print(p)
 

@@ -18,7 +18,7 @@ const setup = list => page.evaluate(list => {
 }, list);
 const undoN = () => page.evaluate(() => HE.store.undoStack.length);
 const press = k => page.keyboard.press(k);
-const MOD = 'Meta';
+const MOD = process.platform === 'darwin' ? 'Meta' : 'Control';
 
 ok('panels 모듈 불러옴', await page.evaluate(() => HE.modules.panels === true), await page.evaluate(() => String(HE.modules.panels)));
 ok('글 고치기 등록(text·shape)', await page.evaluate(() => typeof HE.editors.text === 'function' && typeof HE.editors.shape === 'function'));

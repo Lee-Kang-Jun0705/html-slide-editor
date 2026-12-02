@@ -11,7 +11,7 @@ page.on('response', r => { if (r.status() === 404) miss.push(r.url().replace(/^h
 page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); }); page.on('pageerror', e => errors.push('pageerror: ' + e.message));
 await page.goto(URL); await page.evaluate(() => localStorage.clear()); await page.reload();
 await page.waitForFunction(() => window.HE && document.querySelector('#stage .he-slide'));
-const MOD = 'Meta';
+const MOD = process.platform === 'darwin' ? 'Meta' : 'Control';
 
 // ---- 도우미 ----
 const geo = () => page.evaluate(() => { const r = HE.view.overlay.getBoundingClientRect(); return { l: r.left, t: r.top, s: HE.view.scale }; });
@@ -42,7 +42,7 @@ async function drag(x0, y0, x1, y1, { shift = false, alt = false, release = true
 const click = async (x, y, mods = []) => { for (const m of mods) await page.keyboard.down(m); await page.mouse.click(x, y); for (const m of mods) await page.keyboard.up(m); };
 const R = (id, x, y, w, h, extra = {}) => ({ id, type: 'shape', shape: 'rect', x, y, w, h, ...extra });
 
-ok('isMac(맥 흉내 아님, 실제 맥)', await page.evaluate(() => HE.isMac === true));
+ok('isMac 이 실제 컴퓨터와 같음', await page.evaluate(m => HE.isMac === m, process.platform === 'darwin'));
 ok('canvas 모듈 불러옴', await page.evaluate(() => HE.modules.canvas === true), await page.evaluate(() => String(HE.modules.canvas)));
 
 // ---- 1. 고르기 ----

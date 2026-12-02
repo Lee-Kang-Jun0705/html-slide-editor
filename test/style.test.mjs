@@ -11,7 +11,7 @@ const ok = (n, c, d = '') => { if (c) pass++; else { fail++; console.log('실패
 const clean = () => { for (const f of fs.readdirSync(DOCS).filter(f => /\.(html|md)$/.test(f))) fs.unlinkSync(path.join(DOCS, f)); };
 const LOG = path.join(DOCS, '기록시험.고친기록.md');
 const log = () => fs.existsSync(LOG) ? fs.readFileSync(LOG, 'utf8') : '';
-const todo = () => execFileSync('python3', ['tools/style_log.py', 'todo', DOCS], { encoding: 'utf8' });
+const todo = () => execFileSync(process.env.HE_PYTHON || 'python3', ['tools/style_log.py', 'todo', DOCS], { encoding: 'utf8' });
 clean();
 
 const { browser, page, errors } = await openEditor();

@@ -11,6 +11,7 @@ const ok = (n, c, d = '') => { if (c) pass++; else { fail++; console.log('실패
 const files = () => fs.readdirSync(DOCS).filter(f => /\.html$/.test(f)).sort();
 for (const f of fs.readdirSync(DOCS).filter(f => /\.(html|md)$/.test(f))) fs.unlinkSync(path.join(DOCS, f));
 const wait = ms => new Promise(r => setTimeout(r, ms));
+const MOD = process.platform === 'darwin' ? 'Meta' : 'Control';
 
 const { browser, page, errors } = await openEditor();
 await page.evaluate(() => { HE.store.commit('시험', d => { d.title = '메모시험'; }); HE.run('slide-new'); HE.run('slide-new'); HE.store.setCur(0); });
@@ -27,7 +28,7 @@ await page.click('.thumb[data-index="2"]');
 ok('3번 장 칸은 비어 있음', await page.inputValue('#memo-bar .memo-all') === '' && (await page.textContent('.memo-head b')).includes('3번'));
 // 3. 적자마자 ⌘S → 기다리지 않아도 저장 파일에 들어감
 await page.fill('#memo-bar .memo-all', '사례가 하나 더 있으면 좋겠다');
-await page.keyboard.press('Meta+s');
+await page.keyboard.press(MOD + '+s');
 await wait(800);
 const name = await page.evaluate(() => HE.io.fileName);
 const html = name ? fs.readFileSync(path.join(DOCS, name), 'utf8') : '';
@@ -149,7 +150,7 @@ ok('옮기는 동안 표는 그대로·안 골라짐', await page.evaluate(b => 
 await dragBy(a.x + a.w, a.y + a.h, a.x + a.w + 80, a.y + a.h + 40);  // 오른쪽 아래 손잡이
 a = await mk();
 ok('손잡이로 크기 바꿈', a && Math.abs(a.w - 380) <= 2 && Math.abs(a.h - 160) <= 2 && Math.abs(a.x - 400) <= 2, JSON.stringify(a));
-await page.keyboard.press('Meta+z'); await wait(150);
+await page.keyboard.press(MOD + '+z'); await wait(150);
 ok('되돌리면 크기가 돌아옴', (await mk()).w === 300);
 a = await mk(); { const [p, q] = await scr(a.x + a.w / 2, a.y + a.h / 2); await page.mouse.click(p, q); await wait(150); }
 ok('네모 안쪽을 누르면 아래 표가 골라짐', await page.evaluate(() => HE.store.sel.includes('tb1')), await page.evaluate(() => JSON.stringify(HE.store.sel)));
@@ -158,11 +159,11 @@ ok('다른 곳을 누르면 표시 고름이 풀림', await page.evaluate(() => 
 ok('테두리를 누르면 표시만 골라짐', await page.evaluate(() => !!document.querySelector('#memo-layer .mk-box.sel')));
 await page.keyboard.press('Delete'); await wait(150);
 ok('Delete 는 표시만 지우고 표는 남김', await page.evaluate(() => !HE.store.doc.slides[1].marks && HE.store.doc.slides[1].objects.length === 1));
-await page.keyboard.press('Meta+z'); await wait(150);
+await page.keyboard.press(MOD + '+z'); await wait(150);
 { const [p, q] = await scr(a.x + 60, a.y); await page.mouse.click(p, q); await wait(150); await page.click('#memo-layer .mk-box.sel .mk-x'); await wait(150); }
 ok('× 단추로 표시 지움', await page.evaluate(() => !HE.store.doc.slides[1].marks && HE.store.doc.slides[1].objects.length === 1));
 // 13. 겹친 표시: 테두리가 겹친 자리를 누르면 작은 표시가 잡히고, 이미 고른 표시는 겹친 자리에서도 그대로 잡힌다
-await page.keyboard.press('Meta+z'); await wait(150);
+await page.keyboard.press(MOD + '+z'); await wait(150);
 await page.evaluate(() => HE.store.commit('시험', d => { d.slides[1].marks = [{ id: 'sm', x: 47, y: 94, w: 623, h: 23, text: '작은 표시' }, { id: 'bg', x: 61, y: 99, w: 657, h: 68, text: '큰 표시' }]; }));
 await wait(200);
 const selId = () => page.evaluate(() => document.querySelector('#memo-layer .mk-box.sel')?.dataset.mark || null);
@@ -173,7 +174,7 @@ ok('겹친 위 테두리를 누르면 작은 표시가 골라짐', (await selId(
 ok('겹친 오른쪽 테두리에서도 작은 표시', (await selId()) === 'sm', String(await selId()));
 await page.keyboard.press('Delete'); await wait(150);
 ok('Delete 는 고른 작은 표시만 지움', (await ids()) === 'bg:61,99', await ids());
-await page.keyboard.press('Meta+z'); await wait(150);
+await page.keyboard.press(MOD + '+z'); await wait(150);
 { const [p, q] = await scr(400, 167); await page.mouse.click(p, q); await wait(150); }
 ok('겹치지 않은 아래 테두리로 큰 표시 고름', (await selId()) === 'bg', String(await selId()));
 await dragBy(300, 99, 300, 139);  // 큰 표시를 고른 채 겹친 위 테두리를 끌면 큰 표시가 움직인다
