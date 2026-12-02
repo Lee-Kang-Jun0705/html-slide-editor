@@ -45,6 +45,10 @@ jobs:
           $dir = (Get-ChildItem "$t\he" -Directory)[0].FullName
           $bat = (Get-ChildItem $dir -Filter *.bat)[0]
           Write-Host "open: $($bat.FullName)"
+          # 시험 기계의 크롬은 처음 켜는 것이라 로그인 권유 화면이 편집 화면을 가린다. 이미 써 본 크롬처럼 맞춘다
+          New-Item -ItemType File -Force "$env:LOCALAPPDATA\Google\Chrome\User Data\First Run" | Out-Null
+          New-Item -Path 'HKLM:\Software\Policies\Google\Chrome' -Force | Out-Null
+          Set-ItemProperty -Path 'HKLM:\Software\Policies\Google\Chrome' -Name BrowserSignin -Value 0 -Type DWord
           Start-Process -FilePath $bat.FullName
           $ok = $false
           foreach ($i in 1..40) {
@@ -115,6 +119,9 @@ jobs:
           sudo mkdir -p /usr/local/bin && sudo ln -sf "$(command -v node)" /usr/local/bin/node
           cmd=$(ls "$dir"*.command)
           ls -l "$cmd"
+          # 시험 기계의 크롬은 방금 깔린 것이라 맥이 「인터넷에서 받은 앱」 확인 창을 띄운다. 이미 써 본 크롬처럼 맞춘다
+          sudo xattr -dr com.apple.quarantine "/Applications/Google Chrome.app" || true
+          mkdir -p "$HOME/Library/Application Support/Google/Chrome" && touch "$HOME/Library/Application Support/Google/Chrome/First Run"
           open "$cmd"
           ok=0
           for i in $(seq 1 40); do
@@ -124,7 +131,7 @@ jobs:
           if [ "$ok" != 1 ]; then echo 'editor did not start'; cat "$dir/server.log" 2>/dev/null; screencapture -x "$RUNNER_TEMP/open-macos.png" || true; exit 1; fi
           echo "editor up after $i s"
           # 처음 켜는 크롬은 맥이 검사하느라 늦게 뜬다. 여는 명령이 끝날 때까지 기다린다
-          for j in $(seq 1 120); do pgrep -f 'open -a Google Chrome' >/dev/null || break; sleep 1; done
+          for j in $(seq 1 60); do pgrep -f 'open -a Google Chrome' >/dev/null || break; sleep 1; done
           echo "open command finished after $j s"
           sleep 15
           screencapture -x "$RUNNER_TEMP/open-macos.png" || true
