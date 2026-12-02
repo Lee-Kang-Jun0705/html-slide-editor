@@ -134,7 +134,7 @@ def add_text(cont, o: dict, ctx: Ctx, html: str, *, pre=True, heading=False, fil
     req = ctx.req
     s = o.get('style') or {}
     base = base_style(req, o)
-    paras = parse_text(req, html, base, pre) or [{'runs': [], 'align': None, 'lh': None, 'list': None}]
+    paras = parse_text(req, html, base, pre, 'drop') or [{'runs': [], 'align': None, 'lh': None, 'list': None}]
     out = []
     for i, para in enumerate(paras):
         p = first if (i == 0 and first is not None) else cont.add_paragraph()
@@ -310,6 +310,10 @@ def setup_doc(req: Req):
 
 
 def build(req: Req, out: Path) -> None:
+    if req.opts.get('layout') == 'slide':  # 장 모양 그대로(쪽 = 장, 떠 있는 개체)
+        from docx_slide import build_slide_doc
+        build_slide_doc(req, out)
+        return
     doc = setup_doc(req)
     for i, s in enumerate(req.doc.get('slides') or []):
         build_slide(doc, s, i, req)
@@ -325,7 +329,8 @@ def main() -> None:
     build(req, Path(a.out))
     if {req.font('var:heading'), req.font('var:body')} & {'Pretendard', 'Pretendard Variable'}:
         req.warn('글꼴 Pretendard 가 받는 쪽 컴퓨터에 없으면 워드가 다른 글꼴로 바꿔 보여 줄 수 있습니다')
-    req.warn('도형·선·장식 그림은 워드에 옮기지 않았고, 객체는 위→아래·왼→오른 순서로 이어 붙였습니다')
+    if req.opts.get('layout') != 'slide':
+        req.warn('도형·선·장식 그림은 워드에 옮기지 않았고, 객체는 위→아래·왼→오른 순서로 이어 붙였습니다')
     finish(req)
 
 

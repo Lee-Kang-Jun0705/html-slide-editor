@@ -6,4 +6,6 @@
 .ex-link:hover{filter:brightness(1.08)}
 .ex-warn-head{margin-top:8px;font-size:12px;font-weight:700;color:var(--ui-danger)}
 .ex-warns{margin:0;padding-left:18px;font-size:12px;line-height:1.55;color:var(--ui-text)}
+.ex-choice{max-width:520px;line-height:1.6}
+.ex-choice p{margin:0 0 8px}
 .ex-err{max-width:560px;line-height:1.6;white-space:pre-wrap;word-break:keep-all;color:var(--ui-danger)}

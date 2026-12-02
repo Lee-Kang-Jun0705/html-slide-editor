@@ -1,4 +1,4 @@
-// export 모듈 시험: 파일 탭 단추 4개, 편집기 장 화면 PNG(1280x720) 저장, pptx·docx·hwpx·pdf 내보내기(서버), 인쇄 창 방식, 오류 창
+// export 모듈 시험: 파일 탭 단추 5개, 편집기 장 화면 PNG(1280x720) 저장, pptx·docx·hwpx·xlsx·pdf 내보내기(서버), 워드·한글 배치 고르기, 인쇄 창 방식, 오류 창
 // 실행: PORT=48766 HE_DOCS=test/out/export node server.js 를 띄운 뒤 HE_URL=http://127.0.0.1:48766/ node test/export.test.mjs
 import { chromium, URL } from './pw.mjs';
 import fs from 'fs';
@@ -29,10 +29,10 @@ const png = buf => ({ w: buf.readUInt32BE(16), h: buf.readUInt32BE(20) });
 
 await openDoc();
 ok('export 모듈 불러옴', await page.evaluate(() => HE.modules.export === true), await page.evaluate(() => String(HE.modules.export)));
-ok('명령 4개', await page.evaluate(() => ['pptx', 'docx', 'hwpx', 'pdf'].every(f => !!HE.commands['export-' + f])));
+ok('명령 5개', await page.evaluate(() => ['pptx', 'docx', 'hwpx', 'xlsx', 'pdf'].every(f => !!HE.commands['export-' + f])));
 await page.evaluate(() => HE.ui.showTab('file'));
 const labels = await page.$$eval('.rb-tab[data-tab="file"] [data-cmd^="export-"]', bs => bs.map(b => b.textContent));
-ok('파일 탭 내보내기 단추 4개', labels.join(',') === 'PPT,워드,한글,PDF', labels.join(','));
+ok('파일 탭 내보내기 단추 5개', labels.join(',') === 'PPT,워드,한글,엑셀,PDF', labels.join(','));
 ok('「내보내기」 묶음 이름', await page.$$eval('.rb-tab[data-tab="file"] .rb-label', ls => ls.some(l => l.textContent === '내보내기')));
 
 // 편집기 화면 장별 PNG(측정 기준 그림)
@@ -46,11 +46,24 @@ for (let i = 0; i < n; i++) {
   ok(`편집기 ${i + 1}장 화면 1280x720`, s.w === 1280 && s.h === 720, `${s.w}x${s.h}`);
 }
 
-// 서버가 만드는 형식 4가지
-const MAGIC = { pptx: 'PK', docx: 'PK', hwpx: 'PK', pdf: '%PDF' };
+// 서버가 만드는 형식 5가지. 워드·한글은 배치를 묻는 창이 먼저 뜨고, 으뜸 단추가 「장 모양 그대로」다
+const MAGIC = { pptx: 'PK', docx: 'PK', hwpx: 'PK', xlsx: 'PK', pdf: '%PDF' };
 const saved = {};
-for (const fmt of ['pptx', 'docx', 'hwpx', 'pdf']) {
-  await page.evaluate(f => HE.run('export-' + f), fmt);
+const sentLayout = rq => { try { return (JSON.parse(rq.postData() || '{}').opts || {}).layout; } catch { return 'JSON 아님'; } };
+const waitSent = () => page.waitForRequest(r => r.url().endsWith('/api/export'), { timeout: 60000 }).catch(() => null);
+for (const fmt of ['pptx', 'docx', 'hwpx', 'xlsx', 'pdf']) {
+  const asks = fmt === 'docx' || fmt === 'hwpx';
+  const sent = waitSent();
+  page.evaluate(f => { HE.run('export-' + f); }, fmt);
+  if (asks) {
+    const pick = await page.waitForSelector('.modal .ex-choice', { timeout: 5000 }).catch(() => null);
+    ok(`${fmt} 배치 고르는 창`, !!pick);
+    const btns = await page.$$eval('.modal-foot button', bs => bs.map(b => b.textContent + (b.classList.contains('primary') ? '*' : '')));
+    ok(`${fmt} 배치 단추`, btns.join(',') === '취소,글만 이어서,장 모양 그대로*', btns.join(','));
+    await page.click('.modal-foot button.primary');
+  }
+  const rq = await sent;
+  ok(`${fmt} 보낸 배치`, !!rq && sentLayout(rq) === (asks ? 'slide' : undefined), rq ? String(sentLayout(rq)) : '요청 없음');
   const link = await page.waitForSelector('.modal .ex-link', { timeout: 60000 }).catch(() => null);
   ok(`${fmt} 완료 창`, !!link);
   if (!link) { saved[fmt] = null; continue; }
@@ -66,6 +79,25 @@ for (const fmt of ['pptx', 'docx', 'hwpx', 'pdf']) {
   ok(`${fmt} 창 닫힘`, (await page.$('.modal-back')) === null);
 }
 fs.writeFileSync(path.join(OUT, 'export-test-saved.json'), JSON.stringify(saved, null, 2));
+
+// 워드·한글 「글만 이어서」: 창에서 가운데 단추를 누르면 flow 로 보내고 파일이 나온다
+for (const fmt of ['docx', 'hwpx']) {
+  const sent = waitSent();
+  page.evaluate(f => { HE.run('export-' + f); }, fmt);
+  await page.waitForSelector('.modal .ex-choice', { timeout: 5000 }).catch(() => null);
+  await page.click('.modal-foot button:nth-child(2)');
+  const rq = await sent;
+  ok(`${fmt} 글만 이어서로 보냄`, !!rq && sentLayout(rq) === 'flow', rq ? String(sentLayout(rq)) : '요청 없음');
+  const link = await page.waitForSelector('.modal .ex-link', { timeout: 60000 }).catch(() => null);
+  ok(`${fmt} 글만 이어서 완료 창`, !!link);
+  if (link) await page.click('.modal-foot button');
+}
+// 배치를 명령 인자로 주면 묻지 않는다(다른 도구에서 부를 때)
+const direct = waitSent();
+page.evaluate(() => { HE.run('export-docx', 'slide'); });
+const drq = await direct;
+ok('인자로 준 배치는 묻지 않음', !!drq && sentLayout(drq) === 'slide' && (await page.$('.modal .ex-choice')) === null);
+if (await page.waitForSelector('.modal .ex-link', { timeout: 60000 }).catch(() => null)) await page.click('.modal-foot button');
 
 // 인쇄 창 방식(서버에 Playwright 가 없다고 알릴 때)
 await page.route('**/api/export-info', r => r.fulfill({ json: { python: true, playwright: false } }));

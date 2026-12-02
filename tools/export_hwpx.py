@@ -190,7 +190,7 @@ class Writer:
     def text(self, o: dict, html: str, *, pre=True, heading=False, fill: str | None = None, brk=False) -> str:
         base = base_style(self.req, o)
         s = o.get('style') or {}
-        paras = parse_text(self.req, html, base, pre) or [{'runs': [], 'align': None, 'lh': None, 'list': None}]
+        paras = parse_text(self.req, html, base, pre, 'drop') or [{'runs': [], 'align': None, 'lh': None, 'list': None}]
         shade = fill or self.shade
         out = []
         for i, para in enumerate(paras):
@@ -398,6 +398,10 @@ def add_images(files: dict[str, bytes], w: Writer, title: str) -> None:
 
 
 def build(req: Req, out: Path) -> None:
+    if req.opts.get('layout') == 'slide':  # 장 모양 그대로: 개체를 쪽 위 제자리에 놓는다(hwpx_slide.py)
+        import hwpx_slide
+        hwpx_slide.build(req, out)
+        return
     files = {str(p.relative_to(BASE)).replace('\\', '/'): p.read_bytes() for p in BASE.rglob('*') if p.is_file()}
     hdr = Header(files['Contents/header.xml'])
     w = Writer(req, hdr)
@@ -420,7 +424,8 @@ def main() -> None:
     build(req, Path(a.out))
     if {req.font('var:heading'), req.font('var:body')} & {'Pretendard', 'Pretendard Variable'}:
         req.warn('글꼴 Pretendard 가 받는 쪽 컴퓨터에 없으면 한글이 다른 글꼴로 바꿔 보여 줄 수 있습니다')
-    req.warn('도형·선·장식 그림은 한글에 옮기지 않았고, 객체는 위→아래·왼→오른 순서로 이어 붙였습니다')
+    if req.opts.get('layout') != 'slide':
+        req.warn('도형·선·장식 그림은 한글에 옮기지 않았고, 객체는 위→아래·왼→오른 순서로 이어 붙였습니다')
     finish(req)
 
 

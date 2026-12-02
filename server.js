@@ -12,8 +12,8 @@ const DOCS = path.resolve(process.env.HE_DOCS || path.join(ROOT, '문서')); // 
 // 디자인 팩 보관본: 환경변수 HE_DESIGN 이 있으면 그곳, 없으면 홈 폴더 바탕화면의 「디자인팩-사이트-보관/site」(보관본이 없는 컴퓨터는 web/data 묶음만 씀)
 const DESIGN = process.env.HE_DESIGN || path.join(os.homedir(), 'Desktop', '디자인팩-사이트-보관', 'site');
 const PORT = Number(process.env.PORT) || 48760;
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.woff': 'font/woff', '.ttf': 'font/ttf', '.txt': 'text/plain; charset=utf-8', '.pdf': 'application/pdf', '.pptx': 'application/vnd.openxmlformats-officedocument.presentationml.presentation', '.docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', '.hwpx': 'application/hwp+zip' };
-const EXPORT_FMTS = ['pptx', 'docx', 'hwpx', 'pdf']; // 내보내기 형식(pdf 는 Playwright 가 있을 때만 서버에서 만든다)
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.woff': 'font/woff', '.ttf': 'font/ttf', '.txt': 'text/plain; charset=utf-8', '.pdf': 'application/pdf', '.pptx': 'application/vnd.openxmlformats-officedocument.presentationml.presentation', '.docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', '.hwpx': 'application/hwp+zip', '.xlsx': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' };
+const EXPORT_FMTS = ['pptx', 'docx', 'hwpx', 'xlsx', 'pdf']; // 내보내기 형식(pdf 는 Playwright 가 있을 때만 서버에서 만든다)
 
 // base 밖으로 나가는 경로(../ 등)는 null
 function safeJoin(base, rel) {
@@ -84,7 +84,7 @@ function findPlaywright() {
   for (const c of cands) { try { PW = require(c); break; } catch (e) { /* 다음 후보 */ } }
   return PW;
 }
-const PIP_MSG = '파이썬 꾸러미가 없습니다. 터미널에서 「pip install python-pptx python-docx lxml pillow pymupdf」(또는 pip install -r tools/requirements.txt)를 실행한 뒤 다시 눌러 주세요.';
+const PIP_MSG = '파이썬 꾸러미가 없습니다. 터미널에서 「pip install python-pptx python-docx openpyxl lxml pillow pymupdf」(또는 pip install -r tools/requirements.txt)를 실행한 뒤 다시 눌러 주세요.';
 const NO_PY_MSG = '파이썬 3 을 찾지 못했습니다. python.org 에서 파이썬 3 을 설치한 뒤(설치 때 「Add python to PATH」 체크) 다시 눌러 주세요.';
 function httpError(code, msg) { const e = new Error(msg); e.code = code; return e; }
 
@@ -236,7 +236,7 @@ async function makePdf(body, out) {
   return { warnings: [] };
 }
 
-// POST /api/export {fmt, doc, shots?, name?, html?(pdf)} → 번호 붙은 새 파일로 저장하고 {name, path, url, warnings}
+// POST /api/export {fmt, doc, shots?, name?, html?(pdf), opts?(워드·한글 배치 layout: 'slide'|'flow')} → 번호 붙은 새 파일로 저장하고 {name, path, url, warnings}
 async function exportApi(req, res) {
   const body = JSON.parse(await readBody(req, 300 * 1024 * 1024));
   const fmt = String(body.fmt || '');

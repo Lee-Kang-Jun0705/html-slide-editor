@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""내보낸 pptx·docx·hwpx 가 편집기 화면과 얼마나 같은지 숫자로 잰다 → test/out/export/measure.md
+"""내보낸 pptx·docx·hwpx·xlsx 가 편집기 화면과 얼마나 같은지 숫자로 잰다 → test/out/export/measure.md
 
 기준은 편집기 화면을 1280x720 으로 찍은 그림(test/export.test.mjs 가 test/out/export/screens/editor-N.png 로 저장)이다.
 - pptx·docx: soffice 로 pdf → 쪽마다 1280x720 그림. 장별로 편집기 그림과 평균 픽셀차·큰 차이 비율, 글 일치율을 잰다.
 - hwpx: 이 컴퓨터에서 렌더할 프로그램이 없으면 그림 비교는 하지 않고(미확인), 파일 안의 글·표·그림 보존율만 장별로 잰다.
+- xlsx: 장 모양이 아니라 칸으로 옮기므로 그림 비교는 하지 않고, 시트별 글·표(칸 글이 모두 따로 칸으로 들어갔는지)·그림만 잰다.
+- docx·hwpx 를 --opts '{"layout":"slide"}'(장 모양 그대로)로 재면 나란히 두는 표가 없으므로 표를 그대로 센다.
 - docx·hwpx: 글·표·그림 개수 보존율. 같은 줄 객체를 나란히 두려고 넣은 테두리 없는 표는 원래 표로 세지 않는다.
 방식: 파이썬 도구를 직접 돌린다(--shots 로 html 객체 그림을 줄 수 있음). --server 를 주면 서버 /api/export 로 만든다.
 """
@@ -22,7 +24,7 @@ from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from export_common import flatten, group_rows, html_text, need_msg, pick_title, plain_text  # noqa: E402
+from export_common import flatten, group_rows, html_text, need_msg, pick_title, plain_text, table_cells  # noqa: E402
 
 try:
     import pymupdf
@@ -35,6 +37,7 @@ except ImportError as e:  # 윈도우 등에서 꾸러미가 없을 때 안내
 ROOT = Path(__file__).resolve().parent.parent
 W_NS = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main'
 HP_NS = 'http://www.hancom.co.kr/hwpml/2011/paragraph'
+PIC_NS = 'http://schemas.openxmlformats.org/drawingml/2006/picture'
 SIZE = (1280, 720)
 BIG_DIFF = 64   # 한 점의 빨강·초록·파랑 중 가장 큰 차이가 이 값(0~255)을 넘으면 「큰 차이」
 
@@ -124,7 +127,7 @@ def count_docx(path: Path) -> list[dict]:
         body = etree.fromstring(z.read('word/document.xml')).find('{%s}body' % W_NS)
     brk = lambda p: p.tag == '{%s}p' % W_NS and p.find('.//{%s}pageBreakBefore' % W_NS) is not None  # noqa: E731
     chunks = split_chunks([c for c in body if c.tag != '{%s}sectPr' % W_NS], brk)
-    return tally(chunks, '{%s}t' % W_NS, '{%s}tbl' % W_NS, '{%s}drawing' % W_NS)
+    return tally(chunks, '{%s}t' % W_NS, '{%s}tbl' % W_NS, '{%s}pic' % PIC_NS)  # 그림만 센다(떠 있는 도형·글상자도 w:drawing 이라서)
 
 
 def count_hwpx(path: Path) -> list[dict]:
@@ -133,6 +136,31 @@ def count_hwpx(path: Path) -> list[dict]:
     brk = lambda p: p.get('pageBreak') == '1'  # noqa: E731
     chunks = split_chunks(list(sec), brk)
     return tally(chunks, '{%s}t' % HP_NS, '{%s}tbl' % HP_NS, '{%s}pic' % HP_NS)
+
+
+def norm_cell(s: str) -> str:
+    """칸 글 견주기: 앞뒤 공백을 떼고, 숫자는 쉼표·자릿수 표기와 상관없이 같은 값이면 같게."""
+    s = s.strip()
+    try:
+        return f'{float(s.replace(",", "")):g}'
+    except ValueError:
+        return s
+
+
+def count_xlsx(path: Path, doc: dict) -> list[dict]:
+    """시트(=장)마다 칸 글, 그림 수, 그리고 칸 글이 모두 따로 칸으로 들어간 표의 수."""
+    from openpyxl import load_workbook
+    out = []
+    for ws, sd in zip(load_workbook(path).worksheets, doc['slides']):
+        vals = [str(c.value) for row in ws.iter_rows() for c in row if c.value is not None]
+        have = {norm_cell(v) for v in vals}
+        kept = 0
+        for o in flatten(sd.get('objects', [])):
+            if o.get('type') == 'table':
+                texts = [plain_text(c.get('text', '')) for r in table_cells(o)[0] for c in r]
+                kept += all(norm_cell(t) in have for t in texts if t.strip())
+        out.append({'text': ''.join(vals), 'tables': kept, 'pics': len(ws._images)})
+    return out
 
 
 # ---- 그림: soffice → pdf → 쪽 그림, 편집기 그림과 비교 ----
@@ -198,6 +226,27 @@ def render_pages(pdf: Path, screens: Path, outdir: Path, fmt: str, n: int) -> li
     return rows or [{'pages': pages}]
 
 
+def render_hwpx(path: Path, screens: Path, outdir: Path, n: int) -> list[dict]:
+    """rhwp(pip install rhwp-python)가 있으면 한글 파일을 쪽 그림으로 그려 편집기 그림과 견준다. 없으면 빈 목록."""
+    try:
+        import rhwp
+    except ImportError:
+        return []
+    files = rhwp.parse(str(path)).export_png(str(outdir / 'hwpx-pages'), prefix='p')
+    rows = []
+    for i, f in enumerate(files[:n]):
+        img = Image.open(f).convert('RGB').resize(SIZE)
+        img.save(outdir / f'hwpx-page-{i + 1}.png')
+        ref = screens / f'editor-{i + 1}.png'
+        row = {'pages': len(files)}
+        if ref.exists():
+            a = Image.open(ref).convert('RGB')
+            row['avg'], row['big'] = diff_stats(a, img)
+            side_by_side(a, img, outdir / f'compare-hwpx-{i + 1}.png')
+        rows.append(row)
+    return rows or [{'pages': len(files)}]
+
+
 # ---- 내보내기 실행 ----
 def make_direct(fmt: str, req: dict, out: Path) -> list[str]:
     r = subprocess.run([sys.executable, str(ROOT / 'tools' / f'export_{fmt}.py'), '--out', str(out)],
@@ -208,7 +257,7 @@ def make_direct(fmt: str, req: dict, out: Path) -> list[str]:
 
 
 def make_server(fmt: str, req: dict, out: Path, server: str) -> list[str]:
-    body = json.dumps({'fmt': fmt, 'doc': req['doc']}).encode('utf-8')
+    body = json.dumps({'fmt': fmt, 'doc': req['doc'], 'opts': req.get('opts') or {}}).encode('utf-8')
     rq = urllib.request.Request(server.rstrip('/') + '/api/export', body, {'Content-Type': 'application/json', 'Origin': server.rstrip('/')})
     j = json.loads(urllib.request.urlopen(rq, timeout=300).read().decode('utf-8'))
     shutil.copyfile(j['path'], out)
@@ -246,13 +295,14 @@ def archive_old(path: Path) -> None:
     path.rename(path.parent / f'{max(nums, default=0) + 1}_{path.name}')
 
 
-def analyze(fmt, want, got, pages, layout_ok) -> tuple[list[list], dict]:
+def analyze(fmt, want, got, pages, layout_ok, notes=True) -> tuple[list[list], dict]:
+    """notes=False 면 파일에 발표자 메모를 넣지 않는 방식이라 메모를 뺀 글과 견준다."""
     rows, agg = [], {'avg': [], 'big': [], 'txt': [], 'ptxt': [], 'tbl': [], 'pic': []}
     for i, w in enumerate(want):
         g = got[i] if i < len(got) else {'text': '', 'tables': 0, 'pics': 0}
         pg = pages[i] if i < len(pages) else {}
         real = g['tables'] - (w['layout'] if layout_ok else 0)
-        txt = overlap(w['text'], g['text'])
+        txt = overlap(w['text'] if notes else w['page'], g['text'])
         ptxt = overlap(w['page'], pg['page_text']) if 'page_text' in pg else None
         tbl, pic = keep(real, w['tables']), keep(g['pics'], w['pics'])
         for k, v in (('avg', pg.get('avg')), ('big', pg.get('big')), ('txt', txt), ('ptxt', ptxt), ('tbl', tbl), ('pic', pic)):
@@ -305,9 +355,11 @@ def run(a) -> int:
 
 def measure_one(fmt, doc, shots, a, want, outdir, screens, soffice) -> str:
     path = outdir / f'{fmt}-measure.{fmt}'
+    opts = json.loads(a.opts or '{}')
+    slide = opts.get('layout') == 'slide' and fmt in ('docx', 'hwpx')
     try:
-        warns = make_server(fmt, {'doc': doc}, path, a.server) if a.server else make_direct(fmt, {'doc': doc, 'shots': shots}, path)
-        got = {'pptx': count_pptx, 'docx': count_docx, 'hwpx': count_hwpx}[fmt](path)
+        warns = make_server(fmt, {'doc': doc, 'opts': opts}, path, a.server) if a.server else make_direct(fmt, {'doc': doc, 'shots': shots, 'opts': opts}, path)
+        got = count_xlsx(path, doc) if fmt == 'xlsx' else {'pptx': count_pptx, 'docx': count_docx, 'hwpx': count_hwpx}[fmt](path)
     except Exception as e:  # 한 형식이 실패해도 다음 형식은 잰다
         return f'## {fmt}\n\n실패: {e}\n'
     pages, note = [], ''
@@ -316,20 +368,29 @@ def measure_one(fmt, doc, shots, a, want, outdir, screens, soffice) -> str:
         pages = render_pages(pdf, screens, outdir, fmt, len(want)) if pdf else []
         npg = pages[0].get('pages') if pages else None
         note = f'파일 {path.name}, soffice 쪽 수 {npg if npg is not None else "미확인"}(장 {len(want)}개). 쪽 그림은 {outdir}/{fmt}-page-N.png, 편집기와 나란히 {outdir}/compare-{fmt}-N.png'
+    elif fmt == 'xlsx':
+        note = (f'파일 {path.name}, 시트 수 {len(got)}(장 {len(want)}개). 엑셀은 장 모양을 옮기지 않고 칸에 넣으므로 쪽 그림 비교는 하지 않는다. '
+                '표 = 칸 글이 모두 따로 칸으로 들어간 표의 수')
     else:
-        note = f'파일 {path.name}. 이 컴퓨터에는 한글 파일을 그리는 프로그램이 없어 쪽 그림·픽셀차는 미확인(글·표·그림 개수만 잼)'
-    rows, agg = analyze(fmt, want, got, pages, layout_ok=fmt != 'pptx')
+        pages = render_hwpx(path, screens, outdir, len(want))
+        note = (f'파일 {path.name}, rhwp 쪽 수 {pages[0].get("pages")}(장 {len(want)}개). 쪽 그림은 {outdir}/hwpx-page-N.png, 편집기와 나란히 {outdir}/compare-hwpx-N.png. '
+                'rhwp 는 한글 프로그램이 아니므로 실제 한글에서의 모양은 따로 봐야 한다' if pages else
+                f'파일 {path.name}. 이 컴퓨터에는 한글 파일을 그리는 프로그램이 없어 쪽 그림·픽셀차는 미확인(글·표·그림 개수만 잼)')
+    if slide:
+        note += '. 장 모양 그대로(slide) 배치' + (': 발표자 메모를 파일에 넣지 않으므로 파일 글 % 는 메모를 뺀 글과 견준다' if fmt == 'hwpx' else '')
+    rows, agg = analyze(fmt, want, got, pages, layout_ok=fmt in ('docx', 'hwpx') and not slide, notes=not (slide and fmt == 'hwpx'))
     return section(fmt, rows, agg, warns, note)
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description='내보낸 pptx·docx·hwpx 를 편집기 화면과 비교해 숫자로 잰다')
+    ap = argparse.ArgumentParser(description='내보낸 pptx·docx·hwpx·xlsx 를 편집기 화면과 비교해 숫자로 잰다')
     ap.add_argument('--sample', default=str(ROOT / 'test' / 'samples' / 'export-sample.json'), help='시험 문서 JSON')
     ap.add_argument('--screens', default=str(ROOT / 'test' / 'out' / 'export' / 'screens'), help='편집기 장 그림 폴더(editor-N.png)')
     ap.add_argument('--out', default=str(ROOT / 'test' / 'out' / 'export' / 'measure.md'), help='보고서 경로')
     ap.add_argument('--work', default=str(ROOT / 'test' / 'out' / 'export' / 'measure'), help='측정 파일 폴더(실행마다 run-N)')
     ap.add_argument('--formats', default='pptx,docx,hwpx', type=lambda s: [x for x in s.split(',') if x])
     ap.add_argument('--shots', help='html 객체 그림 JSON(없으면 html 객체는 글만 나간다)')
+    ap.add_argument('--opts', help='내보내기 옵션 JSON(예: {"layout":"slide"})')
     ap.add_argument('--server', help='서버 주소(예: http://127.0.0.1:48766). 주면 서버 /api/export 로 만든다')
     ap.add_argument('--dry-run', action='store_true', help='계획만 보여 주고 아무것도 쓰지 않는다')
     sys.exit(run(ap.parse_args()))

@@ -153,7 +153,9 @@ class _Parser(HTMLParser):
         return s, ps
 
     def _css(self, k: str, v: str, s: dict, ps: dict) -> None:
-        if k == 'color':
+        if k == 'color' and v.lower() == 'transparent':
+            s['alpha'] = 0.0  # 자리만 차지하는 숨김 글자: 색은 두고 투명도만 0
+        elif k == 'color':
             s['color'], s['alpha'] = self.req.color(v)
         elif k == 'font-size':
             m = re.fullmatch(r'([\d.]+)(px|pt|em|%)', v)
@@ -239,8 +241,22 @@ def _line_height(v: str, size: float):
     return None
 
 
-def parse_text(req: Req, html: str, base: dict, pre: bool = True) -> list[dict]:
-    """글 HTML → 문단 목록. 각 문단 {runs:[{text,size,bold,…}|{br}], align, lh, list}. 글자 서식은 base 위에 덮어 풀어 둔다."""
+def _clear(paras: list[dict], clear: str) -> list[dict]:
+    """보이지 않는 글자(투명도 0) 정리. clear 가 'drop' 이면 빼고, 색('RRGGBB')이면 그 바탕색으로 칠해 자리를 지킨다."""
+    for p in paras:
+        runs = []
+        for r in p['runs']:
+            if r.get('br') or r.get('alpha', 1.0) > 0.02:
+                runs.append(r)
+            elif clear != 'drop':
+                runs.append({**r, 'color': clear, 'alpha': 1.0})
+        p['runs'] = runs
+    return [p for p in paras if p['runs']]
+
+
+def parse_text(req: Req, html: str, base: dict, pre: bool = True, clear: str | None = None) -> list[dict]:
+    """글 HTML → 문단 목록. 각 문단 {runs:[{text,size,bold,…}|{br}], align, lh, list}. 글자 서식은 base 위에 덮어 풀어 둔다.
+    clear: 숨김 글자(투명 색) 처리. None 이면 투명도 0 으로 두고, 'drop'·바탕색이면 _clear 대로 정리한다."""
     p = _Parser(req, base, pre)
     p.feed(str(html or ''))
     p.close()
@@ -251,7 +267,7 @@ def parse_text(req: Req, html: str, base: dict, pre: bool = True) -> list[dict]:
                 rs[0]['text'] = rs[0]['text'].lstrip()
             if rs and rs[-1].get('text'):
                 rs[-1]['text'] = rs[-1]['text'].rstrip()
-    return p.paras
+    return _clear(p.paras, clear) if clear else p.paras
 
 
 def plain_text(html: str, pre: bool = True) -> str:
