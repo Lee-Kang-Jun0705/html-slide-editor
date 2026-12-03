@@ -83,7 +83,7 @@ function showInfo(ctx, info, p) {
 function makeCard(p, on) {
   const b = h('button', 'pk-card'); b.dataset.id = p.id; b.title = p.name + ' — ' + p.mood;
   const img = h('img'); img.alt = ''; img.loading = 'lazy';
-  // 미리보기 그림이 없는 컴퓨터(공개 저장소에는 그림을 넣지 않음)에서는 팩의 바탕색·강조색으로 칸을 채운다
+  // 미리보기 그림(tools/render-previews.mjs 가 만듦)을 못 불러오면 팩의 바탕색·강조색으로 칸을 채운다
   const c = p.theme.colors, blank = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90"><rect width="160" height="90" fill="${c.bg}"/><rect x="14" y="30" width="78" height="9" fill="${c.text}"/><rect x="14" y="46" width="48" height="5" fill="${c.accent}"/></svg>`)}`;
   img.onerror = () => { img.onerror = null; img.src = blank; };
   img.src = p.previews.cover || blank;

@@ -13,9 +13,6 @@ server.log
 # 받은 글꼴 원본(web/fonts 에 같은 파일이 있음)
 /fonts-원본/
 
-# 디자인 팩 미리보기 그림(원 저장소 라이선스 범위에 적혀 있지 않아 넣지 않음. 없으면 팩의 색으로 채운 칸이 나온다)
-/web/data/previews/
-
 __pycache__/
 .ruff_cache/
 .DS_Store
